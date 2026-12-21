@@ -283,6 +283,35 @@
   .report-box{background:var(--card);border-radius:17px;box-shadow:var(--shadow);padding:16px}
   .report-box b{font-size:21px;display:block}.report-box span{color:var(--sub);font-size:12.5px}
   .danger-text{color:var(--danger)!important}
+
+  /* 痛感滑动：颜色推进 */
+  input[type="range"].pain-range{-webkit-appearance:none;appearance:none;width:100%;height:44px;border-radius:14px;border:1px solid var(--line);padding:0;cursor:pointer;
+    background-image:linear-gradient(90deg,#f6d7de 0%,#efa9c0 35%,#e0526e 70%,#b3122a 100%),linear-gradient(var(--field),var(--field));
+    background-size:var(--p,0%) 100%,100% 100%;background-repeat:no-repeat;transition:background-size .15s ease-out}
+  input[type="range"].pain-range::-webkit-slider-runnable-track{height:44px;background:transparent}
+  input[type="range"].pain-range::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:24px;margin-top:10px;border-radius:999px;background:#fff;border:0;box-shadow:0 2px 8px rgba(0,0,0,.35);transition:transform .15s}
+  input[type="range"].pain-range:active::-webkit-slider-thumb{transform:scale(1.15)}
+  input[type="range"].pain-range::-moz-range-track{height:44px;background:transparent}
+  input[type="range"].pain-range::-moz-range-thumb{width:34px;height:24px;border-radius:999px;background:#fff;border:0;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+  #painVal{font-weight:700;font-variant-numeric:tabular-nums;transition:color .15s}
+  /* 选择月经日（仿 iPhone 健康） */
+  .picker-sheet{padding:14px 14px calc(14px + env(safe-area-inset-bottom,0px));max-height:94dvh;display:flex;flex-direction:column}
+  .picker-head{display:flex;align-items:center;justify-content:space-between;padding:2px 2px 10px}
+  .picker-head h3{margin:0;font-size:16px;font-weight:600}
+  .picker-btn{width:38px;height:38px;border-radius:50%;background:var(--field);color:var(--sub);font-size:17px;display:flex;align-items:center;justify-content:center;flex:none;transition:background .25s,color .25s,transform .15s}
+  .picker-btn:active{transform:scale(.92)}
+  .picker-btn.check{color:#fff;background:#c7c7cc}
+  .picker-btn.check.ready{background:#0a84ff}
+  .picker-scroll{overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:8px}
+  .picker-dow{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;color:var(--faint);font-size:11px;padding:2px 0 6px}
+  .picker-month{font-weight:700;font-size:15px;margin:16px 2px 6px}
+  .picker-grid{display:grid;grid-template-columns:repeat(7,1fr)}
+  .picker-day{height:46px;display:flex;align-items:center;justify-content:center;font-size:15px;font-variant-numeric:tabular-nums;color:var(--ink);border-radius:50%}
+  .picker-day span{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+  .picker-day.today span{box-shadow:inset 0 0 0 1.5px var(--faint)}
+  .picker-day.sel span{background:#ff3b30;color:#fff;font-weight:600;animation:pop .38s cubic-bezier(.34,1.56,.64,1) both}
+  @keyframes pop{0%{transform:scale(.25);opacity:.3;background:#ffb3ab}60%{transform:scale(1.18);opacity:1}100%{transform:scale(1);background:#ff3b30}}
+  .picker-hint{text-align:center;color:var(--faint);font-size:12.5px;padding:8px 0 2px}
 </style>
 </head>
 <body>
@@ -827,7 +856,7 @@ function openEditor(rec,prefillStart){
     '<label class="f-label">流量</label><div class="chips" id="fFlow">'+["少","中","多"].map(function(x){return '<button type="button" class="chip'+(rec&&rec.flow===x?" on":"")+'" data-flow="'+x+'">'+x+'</button>';}).join("")+'</div>'+
     '<label class="f-label">心情</label><div class="chips" id="fMood">'+["平静","开心","低落","烦躁","疲惫"].map(function(x){return '<button type="button" class="chip'+(rec&&rec.mood===x?" on":"")+'" data-mood="'+x+'">'+x+'</button>';}).join("")+'</div>'+
     '<label class="f-label">症状（可多选）</label><div class="chips" id="fSymptoms">'+["腹痛","腰酸","胸胀","头痛","痘痘","失眠","食欲变化","分泌物增多"].map(function(x){return '<button type="button" class="chip'+(rec&&rec.symptoms&&rec.symptoms.indexOf(x)>=0?" on":"")+'" data-symptom="'+x+'">'+x+'</button>';}).join("")+'</div>'+
-    '<label class="f-label" for="fPain">痛感（0–10，0 为不痛）</label><input class="f-input" type="range" id="fPain" min="0" max="10" step="1" value="'+esc(rec?rec.pain||0:0)+'" /><p class="s-sub" id="painVal" style="margin:4px 2px 0">'+esc(rec?rec.pain||0:0)+' / 10</p>'+
+    '<label class="f-label" for="fPain">痛感（0–10，0 为不痛）</label><input class="pain-range" type="range" id="fPain" min="0" max="10" step="1" value="'+esc(rec?rec.pain||0:0)+'" /><p class="s-sub" id="painVal" style="margin:4px 2px 0">'+esc(rec?rec.pain||0:0)+' / 10</p>'+
     '<label class="f-label" for="fNote">具体细节</label>'+
     '<textarea class="f-input" id="fNote" placeholder="可留空，如量、颜色、身体感受">'+esc(rec?rec.note:"")+"</textarea>"+
     '<p class="s-error" id="fErr" role="alert"></p>'+
@@ -839,7 +868,9 @@ function openEditor(rec,prefillStart){
   function singleChips(id){var box=$(id,s);box.querySelectorAll(".chip").forEach(function(b){b.addEventListener("click",function(){var was=b.classList.contains("on");box.querySelectorAll(".chip").forEach(function(x){x.classList.remove("on");});if(!was)b.classList.add("on");});});}
   singleChips("#fFlow"); singleChips("#fMood");
   $("#fSymptoms",s).querySelectorAll(".chip").forEach(function(b){b.addEventListener("click",function(){b.classList.toggle("on");});});
-  $("#fPain",s).addEventListener("input",function(){$("#painVal",s).textContent=this.value+" / 10";});
+  var painEl=$("#fPain",s);
+  function paintPain(){var v=+painEl.value;painEl.style.setProperty("--p",(v*10)+"%");var pv=$("#painVal",s);pv.textContent=v+" / 10";pv.style.color=v===0?"var(--faint)":v<=3?"#e58cae":v<=6?"#e0526e":"#d61f36";}
+  painEl.addEventListener("input",paintPain); paintPain();
   $("#fCancel",s).addEventListener("click", closeSheet);
   $("#fSave",s).addEventListener("click", async function(){
     var start=$("#fStart",s).value, end=$("#fEnd",s).value, note=$("#fNote",s).value.trim();
@@ -892,13 +923,62 @@ function renderCalendar(){
   $("#screen").innerHTML='<main class="app">'+pageHead("日历")+
    '<section class="card" style="padding:18px"><div class="cal-head"><button class="cal-nav" id="calPrev" aria-label="上个月">‹</button><h3>'+y+' 年 '+m+' 月</h3><button class="cal-nav" id="calNext" aria-label="下个月">›</button></div>'+
    '<div class="cal-grid">'+cells+'</div><div class="legend"><span><i style="background:var(--accent)"></i>实际经期</span><span><i style="background:var(--accent-soft);border:1px dashed var(--accent)"></i>预计经期</span><span><i style="background:#dfeadd"></i>易孕期估算</span><span><i style="background:transparent;border:2px solid #4d8a63"></i>排卵日估算</span></div>'+
-   '<p class="s-sub" style="margin:14px 0 0">点任意日期可添加或编辑那次记录。预测只是估算，不能用来避孕。</p></section></main>'+tabbarHtml();
+   '<p class="s-sub" style="margin:14px 0 0">点任意日期，按 iPhone 健康那样选择月经日；预测只是估算，不能用来避孕。</p></section></main>'+tabbarHtml();
   wireTabs();$("#lockBtn").addEventListener("click",lock);
   function move(n){var d=new Date(Date.UTC(y,m-1+n,1));calCursor=d.getUTCFullYear()+"-"+String(d.getUTCMonth()+1).padStart(2,"0");renderCalendar();}
   $("#calPrev").addEventListener("click",function(){move(-1);});$("#calNext").addEventListener("click",function(){move(1);});
-  document.querySelectorAll(".cal-day").forEach(function(b){b.addEventListener("click",function(){var ds=b.dataset.date;var r=records.find(function(x){return x.start===ds;});openEditor(r||null,ds);});});
+  document.querySelectorAll(".cal-day").forEach(function(b){b.addEventListener("click",function(){openDayPicker(b.dataset.date);});});
   window.scrollTo(0,0);
 }
+
+function openDayPicker(prefill){
+  var asc=sortedAsc(), stats=cycleStats(asc), avgDur=Math.max(1,Math.min(14,predictedPeriod(stats)||6));
+  var selStart=null, selEnd=null;
+  var today=todayStr(), base=prefill||today;
+  var by=+base.slice(0,4), bm=+base.slice(5,7);
+  var monthsHtml="";
+  for(var off=-6;off<=6;off++){
+    var d0=new Date(Date.UTC(by,bm-1+off,1)), yy=d0.getUTCFullYear(), mm=d0.getUTCMonth()+1;
+    var dow=d0.getUTCDay(), days=new Date(Date.UTC(yy,mm,0)).getUTCDate();
+    monthsHtml+='<div class="picker-month" data-month="'+yy+'-'+String(mm).padStart(2,"0")+'">'+(yy!==by?yy+"年":"")+mm+'月</div><div class="picker-grid">';
+    for(var i=0;i<dow;i++)monthsHtml+="<div></div>";
+    for(var dn=1;dn<=days;dn++){var ds=yy+"-"+String(mm).padStart(2,"0")+"-"+String(dn).padStart(2,"0");
+      monthsHtml+='<button type="button" class="picker-day'+(ds===today?" today":"")+'" data-date="'+ds+'"><span>'+dn+"</span></button>";}
+    monthsHtml+="</div>";
+  }
+  var s=openSheet('<div class="picker-head"><button type="button" class="picker-btn" id="pkClose" aria-label="关闭">✕</button><h3>选择月经日</h3><button type="button" class="picker-btn check" id="pkOk" aria-label="确认">✓</button></div>'+
+    '<div class="picker-dow">'+["日","一","二","三","四","五","六"].map(function(x){return "<div>"+x+"</div>";}).join("")+"</div>"+
+    '<div class="picker-scroll" id="pkScroll">'+monthsHtml+'</div><p class="picker-hint" id="pkHint">点开始的那天，会自动连续选 '+avgDur+' 天；再点一天可增减天数</p>');
+  s.classList.add("picker-sheet");
+  var ok=$("#pkOk",s), hint=$("#pkHint",s);
+  function paint(animate){
+    s.querySelectorAll(".picker-day").forEach(function(b){
+      var ds=b.dataset.date, on=selStart&&ds>=selStart&&ds<=selEnd;
+      if(on&&!b.classList.contains("sel")){b.classList.add("sel");b.querySelector("span").style.animationDelay=animate?(diffDays(selStart,ds)*70)+"ms":"0ms";}
+      if(!on)b.classList.remove("sel");
+    });
+    ok.classList.toggle("ready",!!selStart);
+    if(selStart)hint.textContent=fmtFull(selStart)+" – "+fmtFull(selEnd)+"，共 "+(diffDays(selStart,selEnd)+1)+" 天，点右上角 ✓ 保存";
+  }
+  s.querySelectorAll(".picker-day").forEach(function(b){b.addEventListener("click",function(){
+    var ds=b.dataset.date;
+    if(!selStart||ds<selStart||ds>addDays(selEnd,7)){selStart=ds;selEnd=addDays(ds,avgDur-1);paint(true);}
+    else{selEnd=ds;paint(true);}
+  });});
+  $("#pkClose",s).addEventListener("click",closeSheet);
+  ok.addEventListener("click",async function(){
+    if(!selStart){toast("先点开始的那天");return;}
+    var exist=records.find(function(r){return r.start===selStart;});
+    if(exist)exist.end=selEnd;
+    else records.push({id:uid(),start:selStart,end:selEnd,note:"",status:"auto",statusDays:0,flow:"",mood:"",symptoms:[],pain:0});
+    await persist();closeSheet();renderApp(true);
+    toast("已记："+fmtFull(selStart)+" – "+fmtFull(selEnd));
+  });
+  var target=s.querySelector('[data-month="'+base.slice(0,7)+'"]');
+  if(target)$("#pkScroll",s).scrollTop=target.offsetTop-70;
+  if(prefill){selStart=prefill;var ex=records.find(function(r){return r.start===prefill;});selEnd=ex&&ex.end?ex.end:addDays(prefill,avgDur-1);paint(true);}
+}
+
 function reportText(){
   var asc=sortedAsc(),stats=cycleStats(asc),cycles=cycleMap(asc);
   var late=0,early=0,normal=0;asc.forEach(function(r,i){var st=statusOf(asc,i,cycles);if(st){if(st.kind==="late")late++;else if(st.kind==="early")early++;else normal++;}});
