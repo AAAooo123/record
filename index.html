@@ -311,11 +311,12 @@
   .picker-sheet{padding:14px 14px calc(14px + env(safe-area-inset-bottom,0px));max-height:94dvh;display:flex;flex-direction:column}
   .picker-head{display:flex;align-items:center;justify-content:space-between;padding:2px 2px 10px}
   .picker-head h3{margin:0;font-size:16px;font-weight:600}
-  .picker-btn{width:38px;height:38px;border-radius:50%;background:var(--field);color:var(--sub);font-size:17px;display:flex;align-items:center;justify-content:center;flex:none;transition:background .25s,color .25s,transform .15s}
+  .picker-btn{width:38px;height:38px;min-width:38px;min-height:38px;aspect-ratio:1;padding:0;border-radius:50%;background:var(--field);color:var(--sub);font-size:17px;display:flex;align-items:center;justify-content:center;flex:none;transition:background .25s,color .25s,transform .15s}
   .picker-btn:active{transform:scale(.92)}
   .picker-btn.check{color:#fff;background:#c7c7cc}
   .picker-btn.check.ready{background:#0a84ff}
-  .picker-scroll{overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:8px}
+  .picker-scroll{overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:8px;flex:1 1 auto;min-height:0}
+  .picker-foot{flex:none;background:var(--card);border-top:1px solid var(--line);margin:0 -14px;padding:2px 14px 0}
   .picker-dow{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;color:var(--faint);font-size:11px;padding:2px 0 6px}
   .picker-month{font-weight:700;font-size:15px;margin:16px 2px 6px}
   .picker-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
@@ -344,6 +345,12 @@
   .picker-day.start span{background:#b3122a;color:#fff;font-weight:700;animation:pop .38s cubic-bezier(.34,1.56,.64,1) both}
   .picker-day.end span{background:#fde3e3;color:#b3122a;font-weight:700;box-shadow:inset 0 0 0 2.5px #e0526e;animation:pop .38s cubic-bezier(.34,1.56,.64,1) both}
   :root[data-theme="dark"] .picker-day.end span{background:#4a1f24;color:#ff9aa5}
+  .picker-day.hist-mid span{background:#f6cdd8;color:#8e2f4f;font-weight:600}
+  :root[data-theme="dark"] .picker-day.hist-mid span{background:#5a2b3c;color:#f3c3d2}
+  .picker-day.hist-start span{background:#b3122a;color:#fff;font-weight:700}
+  .picker-day.hist-end span{background:#fde3e3;color:#b3122a;font-weight:700;box-shadow:inset 0 0 0 2.5px #e0526e}
+  :root[data-theme="dark"] .picker-day.hist-end span{background:#4a1f24;color:#ff9aa5}
+  .picker-day.hist-start span::after,.picker-day.hist-end span::after{content:"";position:absolute;bottom:3px;left:50%;transform:translateX(-50%);width:4px;height:4px;border-radius:50%;background:currentColor;opacity:.85}
   @keyframes popMid{from{transform:scale(.6);opacity:.4}to{transform:scale(1);opacity:1}}
   .picker-legend{display:flex;justify-content:center;gap:16px;color:var(--sub);font-size:12.5px;padding:6px 0 0}
   .picker-legend i{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:5px;vertical-align:-2px}
@@ -1002,7 +1009,10 @@ function renderCalendar(slideDir){
 function openDayPicker(prefill){
   var today=todayStr(), base=prefill||today;
   var by=+base.slice(0,4), bm=+base.slice(5,7);
-  var selStart=null, selEnd=null;
+  var selStart=null, selEnd=null, editingId=null;
+  var histMap={};
+  records.forEach(function(r){if(!r.start)return;var e=r.end||r.start;
+    for(var cur=r.start;cur<=e;cur=addDays(cur,1)){histMap[cur]={rec:r,kind:cur===r.start?"hist-start":cur===e?"hist-end":"hist-mid"};}});
   var monthsHtml="";
   for(var off=-6;off<=6;off++){
     var d0=new Date(Date.UTC(by,bm-1+off,1)), yy=d0.getUTCFullYear(), mm=d0.getUTCMonth()+1;
@@ -1016,9 +1026,9 @@ function openDayPicker(prefill){
   var s=openSheet('<div class="picker-head"><button type="button" class="picker-btn" id="pkClose" aria-label="关闭">✕</button><h3>选择经期</h3><button type="button" class="picker-btn check" id="pkOk" aria-label="确认保存">✓</button></div>'+
     '<div class="picker-dow">'+["日","一","二","三","四","五","六"].map(function(x){return "<div>"+x+"</div>";}).join("")+"</div>"+
     '<div class="picker-scroll" id="pkScroll">'+monthsHtml+'</div>'+
-    '<div class="picker-legend"><span><i style="background:#b3122a"></i>来的那天</span><span><i style="background:#f6cdd8"></i>经期中</span><span><i style="background:#fde3e3;border:2px solid #e0526e"></i>走的那天</span></div>'+
+    '<div class="picker-foot"><div class="picker-legend"><span><i style="background:#b3122a"></i>来的那天</span><span><i style="background:#f6cdd8"></i>经期中</span><span><i style="background:#fde3e3;border:2px solid #e0526e"></i>走的那天</span></div>'+
     '<p class="picker-hint" id="pkHint"></p>'+
-    '<div class="picker-actions"><button type="button" id="pkClear">取消选择</button><button type="button" id="pkCancel">不记了</button></div>');
+    '<div class="picker-actions"><button type="button" id="pkClear">取消选择</button><button type="button" id="pkCancel">不记了</button></div></div>');
   s.classList.add("picker-sheet");
   var ok=$("#pkOk",s), hint=$("#pkHint",s), clearBtn=$("#pkClear",s);
   function paint(animateFrom){
@@ -1026,8 +1036,9 @@ function openDayPicker(prefill){
       var ds=b.dataset.date, span=b.querySelector("span"), dn=+ds.slice(8,10);
       var kind=ds===selStart?"start":ds===selEnd?"end":(selStart&&selEnd&&ds>selStart&&ds<selEnd)?"mid":"";
       var was=b.dataset.kind||"";
-      b.classList.remove("start","end","mid","sel");
+      b.classList.remove("start","end","mid","sel","hist-start","hist-end","hist-mid");
       if(kind)b.classList.add(kind);
+      else if(histMap[ds])b.classList.add(histMap[ds].kind);
       span.innerHTML=dn+(kind==="start"?"<small>来</small>":kind==="end"?"<small>走</small>":"");
       if(kind&&kind!==was){span.style.animation="none";void span.offsetWidth;span.style.animation="";
         span.style.animationDelay=(animateFrom&&kind==="mid")?(diffDays(selStart,ds)*55)+"ms":"0ms";}
@@ -1041,7 +1052,9 @@ function openDayPicker(prefill){
   }
   s.querySelectorAll(".picker-day").forEach(function(b){b.addEventListener("click",function(){
     var ds=b.dataset.date;
-    if(!selStart){selStart=ds;selEnd=null;paint();}
+    if(!selStart&&histMap[ds]){var r=histMap[ds].rec;editingId=r.id;selStart=r.start;selEnd=r.end||null;paint();
+      hint.textContent="正在编辑已有记录："+fmtFull(selStart)+" 来"+(selEnd?" – "+fmtFull(selEnd)+" 走":"")+"，点其他日期可改走日，点 ✓ 保存";return;}
+    if(!selStart){editingId=null;selStart=ds;selEnd=null;paint();}
     else if(!selEnd){
       if(ds===selStart){selStart=null;paint();}
       else if(ds>selStart){selEnd=ds;paint(true);}
@@ -1052,14 +1065,14 @@ function openDayPicker(prefill){
       else{selEnd=ds;paint(true);}
     }
   });});
-  clearBtn.addEventListener("click",function(){selStart=null;selEnd=null;paint();});
+  clearBtn.addEventListener("click",function(){selStart=null;selEnd=null;editingId=null;paint();});
   $("#pkCancel",s).addEventListener("click",closeSheet);
   $("#pkClose",s).addEventListener("click",closeSheet);
   ok.addEventListener("click",async function(){
     if(!selStart){toast("先点来的那天");return;}
     if(!selEnd){toast("再点走的那天");return;}
-    var exist=records.find(function(r){return r.start===selStart;});
-    if(exist)exist.end=selEnd;
+    var exist=records.find(function(r){return r.id===editingId||r.start===selStart;});
+    if(exist){exist.start=selStart;exist.end=selEnd;}
     else records.push({id:uid(),start:selStart,end:selEnd,note:"",status:"auto",statusDays:0,flow:"",mood:"",symptoms:[],pain:0});
     await persist();closeSheet();renderApp(true);
     toast("已记："+fmtFull(selStart)+" 来 – "+fmtFull(selEnd)+" 走");
