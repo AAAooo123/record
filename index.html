@@ -225,6 +225,43 @@
   .know .k-body{color:var(--sub); font-size:14px; line-height:1.75; padding:0 0 16px}
   .know .k-body b{color:var(--ink)}
   .phase-note{background:var(--accent-soft); border-radius:14px; padding:13px 15px; font-size:14px; line-height:1.7; margin-bottom:14px}
+
+  :root[data-theme="dark"]{color-scheme:dark;--bg:#1d1218;--card:#2a1a22;--ink:#f3e6ec;--sub:#c4a3b2;--faint:#96707f;--line:#3d2733;--accent:#e58cae;--accent-ink:#2a121e;--accent-soft:#3d2230;--danger:#ff6b6b;--danger-soft:#4a1f24;--warn:#d9b26a;--warn-soft:#332b1c;--ok:#93c2a4;--ok-soft:#1f2d24;--field:#24161e;--shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25)}
+  :root[data-theme="light"]{color-scheme:light;--bg:#f6eef0;--card:#fffafb;--ink:#38222e;--sub:#7d5f6d;--faint:#a98a96;--line:#ecdde2;--accent:#8e2f4f;--accent-ink:#fff;--accent-soft:#f7e3ea;--danger:#c81e1e;--danger-soft:#fde3e3;--warn:#9a6a1f;--warn-soft:#f6ecd7;--ok:#3d6b4f;--ok-soft:#e6efe8;--field:#fbf3f5;--shadow:0 1px 2px rgba(56,34,46,.05),0 10px 28px rgba(142,47,79,.08)}
+  .app{padding-bottom:96px}
+  .tabbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom,0px));width:min(524px,calc(100vw - 24px));display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 12px 36px rgba(0,0,0,.16);z-index:30;padding:6px}
+  .tabbar button{min-height:52px;border-radius:15px;color:var(--sub);font-size:13px;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+  .tabbar button span{font-size:18px;line-height:1}
+  .tabbar button.on{background:var(--accent-soft);color:var(--accent)}
+  .cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+  .cal-head h3{margin:0;font-size:18px}
+  .cal-nav{width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:var(--field);font-size:20px}
+  .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+  .cal-dow{text-align:center;color:var(--faint);font-size:12px;padding:4px 0}
+  .cal-day{min-height:48px;border-radius:13px;background:var(--field);position:relative;font-size:14px;font-variant-numeric:tabular-nums;padding:5px 2px 12px}
+  .cal-day.today{outline:2px solid var(--accent);outline-offset:-2px;font-weight:700}
+  .cal-day.period{background:var(--accent);color:#fff;font-weight:700}
+  .cal-day.predicted{background:var(--accent-soft);color:var(--accent);border:1px dashed var(--accent)}
+  .cal-day.fertile{background:#e8f0e9;color:#3d6b4f}
+  .cal-day.ovulation{box-shadow:inset 0 0 0 2px #4d8a63;font-weight:700}
+  .cal-dot{position:absolute;left:50%;bottom:5px;transform:translateX(-50%);width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.75}
+  .legend{display:flex;flex-wrap:wrap;gap:8px 14px;color:var(--sub);font-size:12px;margin-top:12px}
+  .legend i{display:inline-block;width:11px;height:11px;border-radius:4px;margin-right:5px;vertical-align:-1px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
+  .chip{min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--field);color:var(--sub);font-size:14px}
+  .chip.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+  .set-card{background:var(--card);border-radius:20px;box-shadow:var(--shadow);overflow:hidden;margin-bottom:14px}
+  .set-row{display:flex;align-items:center;gap:12px;padding:13px 18px;border-bottom:1px solid var(--line);min-height:62px}
+  .set-row:last-child{border-bottom:0}
+  .set-row .grow{flex:1}.set-row b{font-size:15.5px}.set-row small{display:block;color:var(--faint);font-size:12.5px;margin-top:2px;line-height:1.45}
+  .set-row select,.set-row input[type="number"],.set-row input[type="time"]{height:44px;border:1px solid var(--line);border-radius:12px;background:var(--field);color:var(--ink);padding:0 10px;font:inherit;max-width:140px}
+  .switch{width:52px;height:32px;border-radius:999px;background:var(--line);position:relative;flex:none;min-height:32px}
+  .switch:after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 5px rgba(0,0,0,.25);transition:left .18s}
+  .switch.on{background:var(--accent)}.switch.on:after{left:23px}
+  .report-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+  .report-box{background:var(--card);border-radius:17px;box-shadow:var(--shadow);padding:16px}
+  .report-box b{font-size:21px;display:block}.report-box span{color:var(--sub);font-size:12.5px}
+  .danger-text{color:var(--danger)!important}
 </style>
 </head>
 <body>
@@ -249,10 +286,18 @@ var aesKey = null;       // CryptoKey
 var vaultSalt = null;    // Uint8Array
 var vaultIter = ITERATIONS;
 var passMem = "";        // 解锁期间留在内存，导入加密备份时先试它；锁定时清掉
-var pendingRecords = null; // 设置口令前先导入的明文记录
+var pendingRecords = null; var pendingSettings=null; // 设置口令前先导入的明文记录
 var suppressLock = false;  // 文件选择器打开期间别误锁
 var importCtx = "app";
 var countdownTimer = null;
+var SETTINGS_KEY="jilu.settings.v1", APP_VERSION="2.0.0";
+var defaultSettings={theme:"auto",autoLockMin:0,defaultYear:"latest",predictMode:"avg",manualCycle:28,manualPeriod:5,reminderOn:false,reminderDays:2,reminderTime:"09:00"};
+var settings=Object.assign({},defaultSettings);
+try{Object.assign(settings,JSON.parse(storeGet(SETTINGS_KEY)||"{}"));}catch(e){}
+var currentView="home", calCursor=null, hiddenAt=0, idleTimer=null;
+function saveSettings(){try{storeSet(SETTINGS_KEY,JSON.stringify(settings));}catch(e){} applyTheme();}
+function applyTheme(){if(settings.theme==="light"||settings.theme==="dark")document.documentElement.dataset.theme=settings.theme;else delete document.documentElement.dataset.theme;}
+applyTheme();
 
 var $ = function(s, r){ return (r||document).querySelector(s); };
 function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
@@ -308,7 +353,7 @@ async function decryptVault(pass, vault){
   return {obj: JSON.parse(new TextDecoder().decode(pt)), key:key, salt:salt, iter:iter};
 }
 async function persist(){
-  var vault = await encryptVault(aesKey, vaultSalt, vaultIter, {v:1, records:records, updatedAt:new Date().toISOString()});
+  var vault = await encryptVault(aesKey, vaultSalt, vaultIter, {v:2, records:records, settings:settings, updatedAt:new Date().toISOString()});
   storeSet(VAULT_KEY, JSON.stringify(vault));
   return vault;
 }
@@ -327,7 +372,11 @@ function cleanRecords(list){
     if(end && (!isDateStr(end) || diffDays(start,end)<0)) end="";
     if(seen[start]) return;
     seen[start]=1;
-    out.push({id: (typeof r.id==="string"&&r.id)?r.id:uid(), start:start, end:end, note:note, status:status, statusDays:statusDays});
+    var flow=["","少","中","多"].indexOf(r.flow)>=0?r.flow:"";
+    var mood=String(r.mood||"").slice(0,20);
+    var symptoms=Array.isArray(r.symptoms)?r.symptoms.filter(function(x){return typeof x==="string";}).slice(0,12):[];
+    var pain=Math.max(0,Math.min(10,parseInt(r.pain,10)||0));
+    out.push({id: (typeof r.id==="string"&&r.id)?r.id:uid(), start:start, end:end, note:note, status:status, statusDays:statusDays, flow:flow, mood:mood, symptoms:symptoms, pain:pain});
   });
   out.sort(function(a,b){ return a.start<b.start?-1:1; });
   return out;
@@ -457,7 +506,8 @@ function renderUnlock(){
       writeLock({fails:0, until:0});
       aesKey=r.key; vaultSalt=r.salt; vaultIter=r.iter; passMem=pass;
       records=cleanRecords(r.obj.records);
-      renderApp();
+      if(r.obj.settings){settings=Object.assign({},defaultSettings,r.obj.settings);saveSettings();}
+      currentView="home"; renderApp();
     }catch(ex){
       var l=readLock(); l.fails=(l.fails||0)+1;
       input.value="";
@@ -556,13 +606,19 @@ function cycleStats(asc){
   return {intervals:iv, avg:avg, avgAll:avgAll, avgDur:avgDur,
     min:iv.length?Math.min.apply(null,iv):null, max:iv.length?Math.max.apply(null,iv):null};
 }
+function predictedCycle(stats){
+  if(settings.predictMode==="manual") return Math.max(15,Math.min(60,parseInt(settings.manualCycle,10)||28));
+  if(settings.predictMode==="recent" && stats.intervals.length) return stats.intervals[stats.intervals.length-1];
+  return stats.avg||28;
+}
+function predictedPeriod(stats){ return settings.predictMode==="manual"?Math.max(1,Math.min(14,parseInt(settings.manualPeriod,10)||5)):(stats.avgDur||5); }
 function phaseOf(asc, stats){
   if(!asc.length) return null;
   var last=asc[asc.length-1], today=todayStr(), d=diffDays(last.start,today);
   if(d<0) return {name:"记录在未来", note:"最近一条开始日期还没到，先检查一下日期有没有记错。"};
-  if(!last.end || d < (stats.avgDur||5))
+  if(!last.end || d < predictedPeriod(stats))
     return {name:"经期", day:d+1, note:"这几天量通常前两三天最多、后面慢慢变少。注意保暖、勤换卫生巾，肚子疼得厉害或量特别大别硬扛。"};
-  var avg=stats.avg||28, nextIn=avg-d;
+  var avg=predictedCycle(stats), nextIn=avg-d;
   if(nextIn<=3 && nextIn>=-7) return {name:"经前", day:d+1, nextIn:nextIn, note:"快到预计的日子了，情绪、睡眠、食欲有点波动都常见。提前备好用品，少熬夜。"};
   if(nextIn<-7) return {name:"已推迟", day:d+1, nextIn:nextIn, note:"比预计晚了 "+(-nextIn)+" 天。压力大、熬夜、体重变化都可能让周期推迟；如果有可能怀孕，先验一下。推迟超过一周还不来，或连续几个月都不规律，建议去妇科看看。"};
   var ovu=avg-14;
@@ -571,7 +627,15 @@ function phaseOf(asc, stats){
   return {name:"黄体期", day:d+1, nextIn:nextIn, note:"排卵后的阶段，体温偏高，胸胀、犯困、想吃东西都常见。规律作息能缓解一些。"};
 }
 
+function tabbarHtml(){
+  var tabs=[["home","⌂","首页"],["calendar","▦","日历"],["report","◔","报告"],["settings","⚙","设置"]];
+  return '<nav class="tabbar" aria-label="主导航">'+tabs.map(function(t){return '<button type="button" data-view="'+t[0]+'" class="'+(currentView===t[0]?"on":"")+'"><span>'+t[1]+'</span>'+t[2]+'</button>';}).join("")+'</nav>';
+}
+function wireTabs(){armIdle();document.querySelectorAll("[data-view]").forEach(function(b){b.addEventListener("click",function(){currentView=b.dataset.view;renderApp();});});}
 function renderApp(keepScroll){
+  if(currentView==="calendar") return renderCalendar();
+  if(currentView==="report") return renderReport();
+  if(currentView==="settings") return renderSettings();
   var y = keepScroll ? window.scrollY : 0;
   var asc=sortedAsc(), cycles=cycleMap(asc), stats=cycleStats(asc), phase=phaseOf(asc,stats);
   var last=asc.length?asc[asc.length-1]:null;
@@ -583,14 +647,14 @@ function renderApp(keepScroll){
   var heroMain, heroSub, ringNum, ringLabel, ringPct=0;
   if(!asc.length){ heroMain="还没有记录"; heroSub="点「来了」记第一条，或从备份导入以前的记录。"; ringNum="—"; ringLabel="暂无数据"; }
   else{
-    var d=diffDays(last.start,today), avg=stats.avg||28;
+    var d=diffDays(last.start,today), avg=predictedCycle(stats);
     var nextDate=addDays(last.start,avg), nextIn=diffDays(today,nextDate);
     ringPct=Math.max(0,Math.min(1,(d+1)/avg));
-    if(open || d < (stats.avgDur||5)){ heroMain="经期第 "+(d+1)+" 天"; ringNum=d+1; ringLabel="经期第几天"; }
+    if(open || d < predictedPeriod(stats)){ heroMain="经期第 "+(d+1)+" 天"; ringNum=d+1; ringLabel="经期第几天"; }
     else if(nextIn>0){ heroMain="距下次预计还有 "+nextIn+" 天"; ringNum=nextIn; ringLabel="天后预计来"; }
     else if(nextIn===0){ heroMain="预计就是今天"; ringNum=0; ringLabel="预计今天来"; }
     else { heroMain="已比预计推迟 "+(-nextIn)+" 天"; ringNum=-nextIn; ringLabel="天推迟"; }
-    heroSub=(phase?phase.name+" · ":"")+"上次 "+fmtMain(last.start)+" 来"+(last.end?"、"+fmtMain(last.end)+" 走":"")+" · 下次预计 "+fmtMain(nextDate)+"（按最近平均周期 "+avg+" 天估算）";
+    heroSub=(phase?phase.name+" · ":"")+"上次 "+fmtMain(last.start)+" 来"+(last.end?"、"+fmtMain(last.end)+" 走":"")+" · 下次预计 "+fmtMain(nextDate)+"（按"+(settings.predictMode==="manual"?"手填基准":settings.predictMode==="recent"?"最近一次周期":"最近平均周期")+" "+avg+" 天估算）";
   }
   var C=2*Math.PI*44;
   var hero='<section class="hero"><div class="hero-top">'+
@@ -629,7 +693,10 @@ function renderApp(keepScroll){
     var dateHtml='<span class="d-main">'+fmtMain(r.start)+(r.end?" – "+fmtMain(r.end):" – 还没走")+'</span>'+
       '<div class="d-sub">'+fmtSub(r.start)+(r.end?" · 共 "+(diffDays(r.start,r.end)+1)+" 天":(diffDays(r.start,today)>=0?" · 第 "+(diffDays(r.start,today)+1)+" 天":""))+'</div>';
     var detailHtml=(stt?'<span class="tag '+stt.kind+'">'+stt.text+'</span>':"")+
-      (idx===asc.length-1 && asc.length>1?'<span class="tag latest">最新</span>':"")+esc(r.note||"");
+      (idx===asc.length-1 && asc.length>1?'<span class="tag latest">最新</span>':"")+
+      (r.flow?'<span class="tag ok">量·'+esc(r.flow)+'</span>':"")+(r.mood?'<span class="tag early">'+esc(r.mood)+'</span>':"")+
+      (r.pain?'<span class="tag late">痛感 '+r.pain+'/10</span>':"")+
+      ((r.symptoms&&r.symptoms.length)?esc(r.symptoms.join("、"))+" ":"")+esc(r.note||"");
     return '<button type="button" class="rec'+(late?" late-row":"")+'" data-id="'+esc(r.id)+'" aria-label="编辑 '+esc(fmtFull(r.start))+' 开始的记录">'+
       '<span class="row-main"><span>'+dateHtml+'</span>'+
       (c==null?'<span class="cycle none">—</span>':'<span class="cycle'+(late?" late-c":"")+'">'+c+'<small>天</small></span>')+
@@ -645,7 +712,12 @@ function renderApp(keepScroll){
     listHtml+=years.map(function(yy){
       var idxs=byYear[yy].slice().reverse();
       var rows=idxs.map(function(idx){ return rowHtml(asc[idx],idx); }).join("");
-      var openAttr=(yy===thisYear||yy===years[0])?" open":"";
+      var openAttr="";
+      if(settings.defaultYear==="all") openAttr=" open";
+      else if(settings.defaultYear==="none") openAttr="";
+      else if(settings.defaultYear==="current") openAttr=(yy===thisYear)?" open":"";
+      else if(/^[0-9]{4}$/.test(settings.defaultYear)) openAttr=(yy===settings.defaultYear)?" open":"";
+      else openAttr=(yy===years[0])?" open":"";
       return '<details class="year" id="year-'+yy+'"'+openAttr+'><summary><span>'+yy+' 年</span><span class="y-sub">'+byYear[yy].length+' 条 · 点开/收起</span></summary>'+
         '<section class="card"><div class="col-head"><span>日期</span><span class="c-cycle">周期</span><span>细节</span><span></span></div>'+rows+'</section></details>';
     }).join("");
@@ -667,15 +739,9 @@ function renderApp(keepScroll){
     hero + phaseHtml + statsHtml + trendHtml +
     '<div class="section-head"><h2>全部记录（从新到旧）</h2><button type="button" class="add-btn" id="addBtn">'+SVG.plus+'手动添加</button></div>'+
     listHtml + knowHtml +
-    '<div class="section-head"><h2>备份与口令</h2></div>'+
-    '<section class="card">'+
-      '<button type="button" class="menu-row" id="exportBtn"><span class="m-icon">'+SVG.down+'</span><span class="m-text">导出备份<span class="m-sub">加密的 JSON 文件，需要原口令才能打开</span></span><span class="chev">'+SVG.chev+'</span></button>'+
-      '<button type="button" class="menu-row" id="importBtn"><span class="m-icon">'+SVG.up+'</span><span class="m-text">导入备份<span class="m-sub">用备份文件里的记录替换当前全部记录</span></span><span class="chev">'+SVG.chev+'</span></button>'+
-      '<button type="button" class="menu-row" id="changePwBtn"><span class="m-icon">'+SVG.key+'</span><span class="m-text">修改口令<span class="m-sub">旧备份仍需要旧口令</span></span><span class="chev">'+SVG.chev+'</span></button>'+
-    '</section>'+
     '<p class="foot-note">数据只存在这台手机，清除网站数据会删记录，请定期导出。<br>口令没有存在任何地方，忘了就解不开。</p>'+
-  '</main>';
-
+  '</main>'+tabbarHtml();
+  wireTabs(); checkReminder(asc,stats);
   $("#lockBtn").addEventListener("click", lock);
   $("#btnCame").addEventListener("click", function(){ if(open){ toast("上一条还没记结束，先点「走了」或点那条记录编辑"); return; } quickCame(); });
   $("#btnGone").addEventListener("click", function(){ if(!open){ toast("没有进行中的记录"); return; } quickGone(last); });
@@ -693,9 +759,6 @@ function renderApp(keepScroll){
       if(r) openEditor(r);
     });
   });
-  $("#exportBtn").addEventListener("click", exportBackup);
-  $("#importBtn").addEventListener("click", function(){ startImport("app"); });
-  $("#changePwBtn").addEventListener("click", openChangePw);
   window.scrollTo(0, y);
 }
 
@@ -704,7 +767,7 @@ async function quickCame(){
   if(records.some(function(r){ return r.start===today; })){ toast("今天已经记过开始了"); return; }
   var asc=sortedAsc(), last=asc[asc.length-1];
   if(last && today<last.start){ toast("今天早于最近一条记录，请用手动添加或编辑"); return; }
-  var rec={id:uid(), start:today, end:"", note:"", status:"auto", statusDays:0};
+  var rec={id:uid(), start:today, end:"", note:"", status:"auto", statusDays:0, flow:"", mood:"", symptoms:[], pain:0};
   records.push(rec); await persist(); renderApp(true);
   toast("已记："+fmtFull(today)+" 来了", "撤销", async function(){
     records=records.filter(function(r){ return r.id!==rec.id; }); await persist(); renderApp(true);
@@ -720,12 +783,12 @@ async function quickGone(last){
 }
 
 /* ---------- 添加 / 编辑 ---------- */
-function openEditor(rec){
+function openEditor(rec,prefillStart){
   var isNew=!rec;
   var s=openSheet(
     "<h3>"+(isNew?"添加记录":"编辑记录")+"</h3>"+
     '<label class="f-label" for="fStart">开始日期（来）</label>'+
-    '<input class="f-input" type="date" id="fStart" value="'+esc(rec?rec.start:todayStr())+'" />'+
+    '<input class="f-input" type="date" id="fStart" value="'+esc(rec?rec.start:(prefillStart||todayStr()))+'" />'+
     '<label class="f-label" for="fEnd">结束日期（走，可留空）</label>'+
     '<input class="f-input" type="date" id="fEnd" value="'+esc(rec?rec.end:"")+'" />'+
     '<label class="f-label" for="fStatus">状态（推迟 / 提前 / 正常）</label>'+
@@ -734,6 +797,10 @@ function openEditor(rec){
       '<option value="late">推迟</option><option value="early">提前</option></select>'+
     '<input class="f-input" type="number" id="fStatusDays" min="0" max="999" inputmode="numeric" placeholder="天数" value="'+esc(rec&&rec.statusDays?rec.statusDays:"")+'" /></div>'+
     '<p class="s-sub" style="margin:6px 2px 0;font-size:12px">自动计算：和以往平均周期比。手选推迟/提前时填天数，不填只显示推迟/提前。</p>'+
+    '<label class="f-label">流量</label><div class="chips" id="fFlow">'+["少","中","多"].map(function(x){return '<button type="button" class="chip'+(rec&&rec.flow===x?" on":"")+'" data-flow="'+x+'">'+x+'</button>';}).join("")+'</div>'+
+    '<label class="f-label">心情</label><div class="chips" id="fMood">'+["平静","开心","低落","烦躁","疲惫"].map(function(x){return '<button type="button" class="chip'+(rec&&rec.mood===x?" on":"")+'" data-mood="'+x+'">'+x+'</button>';}).join("")+'</div>'+
+    '<label class="f-label">症状（可多选）</label><div class="chips" id="fSymptoms">'+["腹痛","腰酸","胸胀","头痛","痘痘","失眠","食欲变化","分泌物增多"].map(function(x){return '<button type="button" class="chip'+(rec&&rec.symptoms&&rec.symptoms.indexOf(x)>=0?" on":"")+'" data-symptom="'+x+'">'+x+'</button>';}).join("")+'</div>'+
+    '<label class="f-label" for="fPain">痛感（0–10，0 为不痛）</label><input class="f-input" type="range" id="fPain" min="0" max="10" step="1" value="'+esc(rec?rec.pain||0:0)+'" /><p class="s-sub" id="painVal" style="margin:4px 2px 0">'+esc(rec?rec.pain||0:0)+' / 10</p>'+
     '<label class="f-label" for="fNote">具体细节</label>'+
     '<textarea class="f-input" id="fNote" placeholder="可留空，如量、颜色、身体感受">'+esc(rec?rec.note:"")+"</textarea>"+
     '<p class="s-error" id="fErr" role="alert"></p>'+
@@ -742,10 +809,18 @@ function openEditor(rec){
     (isNew?"":'<div class="delete-row"><button type="button" class="delete-btn" id="fDelete">删除这条记录</button></div>'));
 
   $("#fStatus",s).value = rec&&rec.status ? rec.status : "auto";
+  function singleChips(id){var box=$(id,s);box.querySelectorAll(".chip").forEach(function(b){b.addEventListener("click",function(){var was=b.classList.contains("on");box.querySelectorAll(".chip").forEach(function(x){x.classList.remove("on");});if(!was)b.classList.add("on");});});}
+  singleChips("#fFlow"); singleChips("#fMood");
+  $("#fSymptoms",s).querySelectorAll(".chip").forEach(function(b){b.addEventListener("click",function(){b.classList.toggle("on");});});
+  $("#fPain",s).addEventListener("input",function(){$("#painVal",s).textContent=this.value+" / 10";});
   $("#fCancel",s).addEventListener("click", closeSheet);
   $("#fSave",s).addEventListener("click", async function(){
     var start=$("#fStart",s).value, end=$("#fEnd",s).value, note=$("#fNote",s).value.trim();
     var status=$("#fStatus",s).value;
+    var flowEl=$("#fFlow .chip.on",s), moodEl=$("#fMood .chip.on",s);
+    var flow=flowEl?flowEl.dataset.flow:"", mood=moodEl?moodEl.dataset.mood:"";
+    var symptoms=Array.prototype.map.call($("#fSymptoms",s).querySelectorAll(".chip.on"),function(b){return b.dataset.symptom;});
+    var pain=parseInt($("#fPain",s).value,10)||0;
     var statusDays=Math.max(0, Math.min(999, parseInt($("#fStatusDays",s).value,10)||0));
     var err=$("#fErr",s);
     if(!isDateStr(start)){ err.textContent="请选择开始日期"; return; }
@@ -754,8 +829,8 @@ function openEditor(rec){
     if(records.some(function(r){ return r.start===start && (!rec || r.id!==rec.id); })){
       err.textContent=fmtFull(start)+" 已经有一条记录了"; return;
     }
-    if(rec){ rec.start=start; rec.end=end; rec.note=note; rec.status=status; rec.statusDays=statusDays; }
-    else records.push({id:uid(), start:start, end:end, note:note, status:status, statusDays:statusDays});
+    if(rec){ rec.start=start; rec.end=end; rec.note=note; rec.status=status; rec.statusDays=statusDays; rec.flow=flow; rec.mood=mood; rec.symptoms=symptoms; rec.pain=pain; }
+    else records.push({id:uid(), start:start, end:end, note:note, status:status, statusDays:statusDays, flow:flow, mood:mood, symptoms:symptoms, pain:pain});
     await persist(); closeSheet(); renderApp(true);
     toast(isNew?"已添加":"已保存");
   });
@@ -769,6 +844,113 @@ function openEditor(rec){
       toast("已删除", "撤销", async function(){ records.push(rec); await persist(); renderApp(true); });
     });
   }
+}
+
+function pageHead(title){return '<div class="app-head"><h1>'+title+'</h1><button type="button" class="lock-btn" id="lockBtn">'+SVG.lock+'锁定</button></div>';}
+function renderCalendar(){
+  var asc=sortedAsc(),stats=cycleStats(asc),today=todayStr();
+  if(!calCursor) calCursor=today.slice(0,7);
+  var y=+calCursor.slice(0,4),m=+calCursor.slice(5,7);
+  var first=new Date(Date.UTC(y,m-1,1)),startDow=first.getUTCDay(),days=new Date(Date.UTC(y,m,0)).getUTCDate();
+  var period={},predicted={},fertile={},ovulation={};
+  asc.forEach(function(r){var end=r.end||addDays(r.start,predictedPeriod(stats)-1);for(var d=r.start;d<=end;d=addDays(d,1))period[d]=r;});
+  if(asc.length){var last=asc[asc.length-1],pc=predictedCycle(stats),pd=predictedPeriod(stats);
+    for(var k=1;k<=3;k++){var ns=addDays(last.start,pc*k);for(var j=0;j<pd;j++)predicted[addDays(ns,j)]=1;
+      var ov=addDays(ns,-14);ovulation[ov]=1;for(var f=-5;f<=1;f++)fertile[addDays(ov,f)]=1;}}
+  var cells=["日","一","二","三","四","五","六"].map(function(x){return '<div class="cal-dow">'+x+'</div>';}).join("");
+  for(var i=0;i<startDow;i++)cells+='<div></div>';
+  for(var dnum=1;dnum<=days;dnum++){var ds=y+"-"+String(m).padStart(2,"0")+"-"+String(dnum).padStart(2,"0");
+    var cls="cal-day"+(ds===today?" today":"")+(period[ds]?" period":predicted[ds]?" predicted":fertile[ds]?" fertile":"")+(ovulation[ds]?" ovulation":"");
+    cells+='<button type="button" class="'+cls+'" data-date="'+ds+'" aria-label="'+fmtFull(ds)+'">'+dnum+((period[ds]||predicted[ds]||ovulation[ds])?'<span class="cal-dot"></span>':"")+'</button>';}
+  $("#screen").innerHTML='<main class="app">'+pageHead("日历")+
+   '<section class="card" style="padding:18px"><div class="cal-head"><button class="cal-nav" id="calPrev" aria-label="上个月">‹</button><h3>'+y+' 年 '+m+' 月</h3><button class="cal-nav" id="calNext" aria-label="下个月">›</button></div>'+
+   '<div class="cal-grid">'+cells+'</div><div class="legend"><span><i style="background:var(--accent)"></i>实际经期</span><span><i style="background:var(--accent-soft);border:1px dashed var(--accent)"></i>预计经期</span><span><i style="background:#dfeadd"></i>易孕期估算</span><span><i style="background:transparent;border:2px solid #4d8a63"></i>排卵日估算</span></div>'+
+   '<p class="s-sub" style="margin:14px 0 0">点任意日期可添加或编辑那次记录。预测只是估算，不能用来避孕。</p></section></main>'+tabbarHtml();
+  wireTabs();$("#lockBtn").addEventListener("click",lock);
+  function move(n){var d=new Date(Date.UTC(y,m-1+n,1));calCursor=d.getUTCFullYear()+"-"+String(d.getUTCMonth()+1).padStart(2,"0");renderCalendar();}
+  $("#calPrev").addEventListener("click",function(){move(-1);});$("#calNext").addEventListener("click",function(){move(1);});
+  document.querySelectorAll(".cal-day").forEach(function(b){b.addEventListener("click",function(){var ds=b.dataset.date;var r=records.find(function(x){return x.start===ds;});openEditor(r||null,ds);});});
+  window.scrollTo(0,0);
+}
+function reportText(){
+  var asc=sortedAsc(),stats=cycleStats(asc),cycles=cycleMap(asc);
+  var late=0,early=0,normal=0;asc.forEach(function(r,i){var st=statusOf(asc,i,cycles);if(st){if(st.kind==="late")late++;else if(st.kind==="early")early++;else normal++;}});
+  var lines=["周期报告（"+todayStr()+"）","记录次数："+asc.length,"平均周期："+(stats.avg?stats.avg+" 天":"暂无"),"平均经期："+(stats.avgDur?stats.avgDur+" 天":"暂无"),"周期范围："+(stats.min?stats.min+"–"+stats.max+" 天":"暂无"),"推迟 "+late+" 次 · 提前 "+early+" 次 · 正常 "+normal+" 次","","最近记录："];
+  asc.slice(-8).reverse().forEach(function(r){lines.push(fmtFull(r.start)+(r.end?" – "+fmtFull(r.end):" – 未结束")+(r.flow?" · 量"+r.flow:"")+(r.mood?" · "+r.mood:"")+((r.symptoms&&r.symptoms.length)?" · "+r.symptoms.join("、"):"")+(r.note?" · "+r.note:""));});
+  lines.push("","仅供参考，不代替医生诊断。");return lines.join("\n");
+}
+function renderReport(){
+  var asc=sortedAsc(),stats=cycleStats(asc),cycles=cycleMap(asc),late=0;
+  asc.forEach(function(r,i){var st=statusOf(asc,i,cycles);if(st&&st.kind==="late")late++;});
+  var regularity=!stats.intervals.length?"暂无":(stats.max-stats.min<=7?"比较规律":stats.max-stats.min<=14?"波动偏大":"波动较大");
+  $("#screen").innerHTML='<main class="app">'+pageHead("报告")+
+   '<div class="report-grid"><div class="report-box"><b>'+asc.length+'</b><span>总记录次数</span></div><div class="report-box"><b>'+regularity+'</b><span>规律程度（按周期跨度）</span></div><div class="report-box"><b>'+(stats.avg?stats.avg+" 天":"—")+'</b><span>平均周期</span></div><div class="report-box"><b class="'+(late?"danger-text":"")+'">'+late+' 次</b><span>推迟次数</span></div></div>'+
+   '<section class="card"><button type="button" class="menu-row" id="copyReport"><span class="m-text">复制周期报告<span class="m-sub">就医或自己复盘时用</span></span><span class="chev">'+SVG.chev+'</span></button><button type="button" class="menu-row" id="dlReport"><span class="m-text">下载报告文本<span class="m-sub">明文文件，注意保管</span></span><span class="chev">'+SVG.chev+'</span></button></section>'+
+   '<p class="foot-note">报告只根据本机记录生成。预测和规律判断仅供参考，不代替医生诊断。</p></main>'+tabbarHtml();
+  wireTabs();$("#lockBtn").addEventListener("click",lock);
+  $("#copyReport").addEventListener("click",async function(){try{await navigator.clipboard.writeText(reportText());toast("报告已复制");}catch(e){toast("复制失败，可下载报告文本");}});
+  $("#dlReport").addEventListener("click",function(){downloadText(reportText(),"周期报告-"+todayStr()+".txt","text/plain");toast("报告已下载，明文文件注意保管");});
+  window.scrollTo(0,0);
+}
+function downloadText(text,name,type){suppressLock=true;setTimeout(function(){suppressLock=false;},3000);var url=URL.createObjectURL(new Blob([text],{type:type}));var a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url);},3000);}
+function checkReminder(asc,stats){
+  if(!settings.reminderOn||!asc.length)return;
+  var last=asc[asc.length-1],next=addDays(last.start,predictedCycle(stats)),left=diffDays(todayStr(),next);
+  var key="jilu.reminded."+next;
+  if(left<=settings.reminderDays&&left>=-7&&!storeGet(key)){
+    storeSet(key,"1");
+    var msg=left>0?"预计 "+left+" 天后开始，提前备好用品":left===0?"预计今天开始":"已比预计推迟 "+(-left)+" 天";
+    toast(msg);
+    if("Notification" in window&&Notification.permission==="granted"){try{new Notification("记录",{body:msg});}catch(e){}}
+  }
+}
+function downloadIcs(){
+  var asc=sortedAsc();if(!asc.length){toast("还没有记录，没法生成提醒");return;}
+  var stats=cycleStats(asc),next=addDays(asc[asc.length-1].start,predictedCycle(stats)),remind=addDays(next,-settings.reminderDays);
+  var dt=remind.replace(/-/g,"")+"T"+settings.reminderTime.replace(":","")+"00";
+  var ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Record//CN","BEGIN:VEVENT","UID:"+Date.now()+"@record.local","DTSTAMP:"+dt,"DTSTART:"+dt,"SUMMARY:记录提醒","DESCRIPTION:预计 "+next+" 开始，提前备好用品。","END:VEVENT","END:VCALENDAR"].join("\r\n");
+  downloadText(ics,"记录提醒.ics","text/calendar");toast("日历提醒已下载，打开它添加到系统日历");
+}
+function renderSettings(){
+  var asc=sortedAsc(),years=[];asc.forEach(function(r){var y=r.start.slice(0,4);if(years.indexOf(y)<0)years.push(y);});years.sort().reverse();
+  function sel(id,val,opts){return '<select id="'+id+'">'+opts.map(function(o){return '<option value="'+o[0]+'"'+(String(val)===String(o[0])?" selected":"")+'>'+o[1]+'</option>';}).join("")+'</select>';}
+  $("#screen").innerHTML='<main class="app">'+pageHead("设置")+
+  '<div class="section-head"><h2>外观与锁定</h2></div><section class="set-card">'+
+   '<div class="set-row"><div class="grow"><b>主题</b><small>跟随系统、浅色或深色</small></div>'+sel("setTheme",settings.theme,[["auto","跟随系统"],["light","浅色"],["dark","深色"]])+'</div>'+
+   '<div class="set-row"><div class="grow"><b>自动锁定</b><small>切到后台或无操作后锁定</small></div>'+sel("setAutoLock",settings.autoLockMin,[[0,"立即"],[1,"1 分钟"],[5,"5 分钟"],[15,"15 分钟"],[-1,"不自动"]])+'</div>'+
+   '<button type="button" class="menu-row" id="changePwBtn"><span class="m-icon">'+SVG.key+'</span><span class="m-text">修改口令<span class="m-sub">旧备份仍需要旧口令</span></span><span class="chev">'+SVG.chev+'</span></button></section>'+
+  '<div class="section-head"><h2>记录与预测</h2></div><section class="set-card">'+
+   '<div class="set-row"><div class="grow"><b>默认展开年份</b><small>打开首页时展开哪一年</small></div>'+sel("setYear",settings.defaultYear,[["latest","最新年份"],["current","今年"],["all","全部展开"],["none","全部折叠"]].concat(years.map(function(y){return [y,y+" 年"];})))+'</div>'+
+   '<div class="set-row"><div class="grow"><b>周期预测方式</b><small>影响下次预计和日历标注</small></div>'+sel("setPredict",settings.predictMode,[["avg","最近平均"],["recent","最近一次"],["manual","手填基准"]])+'</div>'+
+   '<div class="set-row"><div class="grow"><b>手填周期 / 经期</b><small>选“手填基准”时使用（天）</small></div><input type="number" id="setManualCycle" min="15" max="60" value="'+settings.manualCycle+'" aria-label="手填周期"><input type="number" id="setManualPeriod" min="1" max="14" value="'+settings.manualPeriod+'" aria-label="手填经期"></div></section>'+
+  '<div class="section-head"><h2>提醒</h2></div><section class="set-card">'+
+   '<div class="set-row"><div class="grow"><b>预计提醒</b><small>网页不能保证后台准时推送；打开软件时会检查并提醒。想要准时提醒，请下载系统日历提醒。</small></div><button type="button" class="switch'+(settings.reminderOn?" on":"")+'" id="setReminder" aria-label="提醒开关"></button></div>'+
+   '<div class="set-row"><div class="grow"><b>提前天数 / 时间</b><small>生成日历提醒时使用</small></div><input type="number" id="setReminderDays" min="0" max="14" value="'+settings.reminderDays+'" aria-label="提前天数"><input type="time" id="setReminderTime" value="'+settings.reminderTime+'" aria-label="提醒时间"></div>'+
+   '<button type="button" class="menu-row" id="icsBtn"><span class="m-text">下载系统日历提醒<span class="m-sub">添加到 iPhone 日历后由系统准时提醒</span></span><span class="chev">'+SVG.chev+'</span></button></section>'+
+  '<div class="section-head"><h2>数据</h2></div><section class="set-card">'+
+   '<button type="button" class="menu-row" id="exportBtn"><span class="m-icon">'+SVG.down+'</span><span class="m-text">导出备份<span class="m-sub">加密 JSON，含记录和设置</span></span><span class="chev">'+SVG.chev+'</span></button>'+
+   '<button type="button" class="menu-row" id="importBtn"><span class="m-icon">'+SVG.up+'</span><span class="m-text">导入备份<span class="m-sub">替换当前全部记录</span></span><span class="chev">'+SVG.chev+'</span></button>'+
+   '<button type="button" class="menu-row" id="clearRecords"><span class="m-text danger-text">清空全部记录<span class="m-sub">保留口令和设置，删了恢复不了</span></span></button>'+
+   '<button type="button" class="menu-row" id="wipeAll"><span class="m-text danger-text">清除本机全部数据<span class="m-sub">记录、口令、设置一起删，重新开始</span></span></button></section>'+
+  '<div class="section-head"><h2>关于</h2></div><section class="set-card"><div class="set-row"><div class="grow"><b>记录</b><small>版本 '+APP_VERSION+' · 数据只存这台手机，本地加密，不上传。清除网站数据会删记录，请定期导出备份。</small></div></div></section>'+
+  '</main>'+tabbarHtml();
+  wireTabs();$("#lockBtn").addEventListener("click",lock);
+  function bind(id,key,parse){$(id).addEventListener("change",function(){settings[key]=parse?parse(this.value):this.value;saveSettings();persist();toast("设置已保存");});}
+  bind("#setTheme","theme");bind("#setAutoLock","autoLockMin",Number);bind("#setYear","defaultYear");bind("#setPredict","predictMode");
+  bind("#setManualCycle","manualCycle",function(v){return Math.max(15,Math.min(60,parseInt(v,10)||28));});
+  bind("#setManualPeriod","manualPeriod",function(v){return Math.max(1,Math.min(14,parseInt(v,10)||5));});
+  bind("#setReminderDays","reminderDays",function(v){return Math.max(0,Math.min(14,parseInt(v,10)||0));});
+  bind("#setReminderTime","reminderTime");
+  $("#setReminder").addEventListener("click",async function(){settings.reminderOn=!settings.reminderOn;this.classList.toggle("on",settings.reminderOn);saveSettings();persist();
+    if(settings.reminderOn&&"Notification" in window&&Notification.permission==="default"){try{await Notification.requestPermission();}catch(e){}}
+    toast(settings.reminderOn?"提醒已开。网页后台不保证准时，建议同时下载日历提醒":"提醒已关");});
+  $("#icsBtn").addEventListener("click",downloadIcs);
+  $("#changePwBtn").addEventListener("click",openChangePw);
+  $("#exportBtn").addEventListener("click",exportBackup);
+  $("#importBtn").addEventListener("click",function(){startImport("app");});
+  $("#clearRecords").addEventListener("click",function(){confirmSheet({title:"清空全部记录？",body:"手机上的 "+records.length+" 条记录会被删掉，口令和设置保留。删了恢复不了，建议先导出备份。",okText:"确认清空",danger:true,onOk:async function(){records=[];await persist();currentView="home";renderApp();toast("记录已清空");}});});
+  $("#wipeAll").addEventListener("click",function(){confirmSheet({title:"清除本机全部数据？",body:"记录、口令和设置一起删，删了恢复不了。",okText:"确认清除",danger:true,onOk:function(){storeDel(VAULT_KEY);storeDel(LOCK_KEY);storeDel(SETTINGS_KEY);settings=Object.assign({},defaultSettings);applyTheme();records=[];aesKey=null;passMem="";currentView="home";renderSetup();toast("已清除，可以重新设置口令");}});});
+  window.scrollTo(0,0);
 }
 
 function openChangePw(){
@@ -856,7 +1038,7 @@ $("#filePick").addEventListener("change", async function(){
     // 已解锁：先试当前口令，不行再问备份的口令
     try{
       var r=await decryptVault(passMem, vault);
-      askReplace(cleanRecords(r.obj.records));
+      pendingSettings=r.obj.settings||null; askReplace(cleanRecords(r.obj.records));
     }catch(e){
       askBackupPass(vault);
     }
@@ -888,7 +1070,7 @@ function askBackupPass(vault){
     try{
       var r=await decryptVault(pass, vault);
       closeSheet();
-      askReplace(cleanRecords(r.obj.records));
+      pendingSettings=r.obj.settings||null; askReplace(cleanRecords(r.obj.records));
     }catch(e){
       this.disabled=false; this.textContent="解开备份";
       $("#bpErr",s).textContent="这个口令解不开这份备份";
@@ -904,17 +1086,30 @@ function askReplace(incoming){
     okText:"替换并导入", danger: records.length>0,
     onOk: async function(){
       records=incoming;
+      if(pendingSettings){settings=Object.assign({},defaultSettings,pendingSettings);pendingSettings=null;saveSettings();}
       await persist(); renderApp();
       toast("已导入 "+incoming.length+" 条记录");
     }});
 }
 
 /* ---------- 自动锁定 & 启动 ---------- */
+function armIdle(){
+  clearTimeout(idleTimer);
+  if(aesKey&&settings.autoLockMin>0)idleTimer=setTimeout(function(){if(aesKey&&!suppressLock)lock();},settings.autoLockMin*60000);
+}
+["pointerdown","keydown","touchstart"].forEach(function(ev){document.addEventListener(ev,armIdle,{passive:true});});
 document.addEventListener("visibilitychange", function(){
-  if(document.visibilityState==="hidden" && aesKey && !suppressLock) lock();
+  if(!aesKey||suppressLock)return;
+  if(document.visibilityState==="hidden"){
+    hiddenAt=Date.now();
+    if(settings.autoLockMin===0)lock();
+  }else{
+    if(settings.autoLockMin>0&&hiddenAt&&Date.now()-hiddenAt>=settings.autoLockMin*60000)lock();
+    else armIdle();
+  }
 });
 window.addEventListener("pagehide", function(){
-  if(aesKey && !suppressLock) lock();
+  if(aesKey && !suppressLock && settings.autoLockMin===0) lock();
 });
 
 if(!cryptoOK()) renderUnsupported();
