@@ -811,7 +811,11 @@ function renderApp(keepScroll){
       (r.flow?'<span class="tag ok">量·'+esc(r.flow)+'</span>':"")+(r.mood?'<span class="tag early">'+esc(r.mood)+'</span>':"")+
       (r.pain?'<span class="tag late">痛感 '+r.pain+'/10</span>':"");
     var dur=r.end?(diffDays(r.start,r.end)+1):null;
-    var metrics='<span class="metric'+(late?" late-m":"")+'">周期 <b>'+(orig?orig:(c==null?"—":c))+'</b>天'+(orig&&c!=null&&String(c)!==orig?'<small>间隔 '+c+' 天</small>':"")+'</span>'+
+    var prev=idx>0?asc[idx-1]:null;
+    var cycleMetric = prev&&c!=null
+      ? '<span class="metric'+(late?" late-m":"")+'">距上次来 <b>'+c+'</b>天<small>'+fmtMain(prev.start)+' → '+fmtMain(r.start)+(orig&&String(c)!==orig?' · 你原记 '+orig+' 天':"")+'</small></span>'
+      : '<span class="metric">第一次记录</span>';
+    var metrics=cycleMetric+
       '<span class="metric">经期 <b>'+(dur==null?"进行中":dur)+'</b>'+(dur==null?"":"天")+'</span>';
     var detail=((r.symptoms&&r.symptoms.length)?esc(r.symptoms.join("、"))+(note?" · ":""):"")+esc(note);
     return '<button type="button" class="rec rec-card'+(late?" late-row":"")+'" data-id="'+esc(r.id)+'" aria-label="编辑 '+esc(fmtFull(r.start))+' 开始的记录">'+
