@@ -226,6 +226,27 @@
   .know .k-body b{color:var(--ink)}
   .phase-note{background:var(--accent-soft); border-radius:14px; padding:13px 15px; font-size:14px; line-height:1.7; margin-bottom:14px}
 
+
+  /* 列表卡片版型 */
+  .rec-list{padding:6px 14px 14px; display:flex; flex-direction:column; gap:10px; background:transparent}
+  details.year .card.rec-list{border-radius:0 0 20px 20px}
+  .rec-card{position:relative; width:100%; text-align:left; background:var(--field); border:1px solid var(--line); border-radius:18px; padding:14px 16px 13px 20px; display:block}
+  .rec-card:before{content:""; position:absolute; left:0; top:14px; bottom:14px; width:4px; border-radius:0 4px 4px 0; background:var(--accent); opacity:.55}
+  .rec-card.late-row:before{background:var(--danger); opacity:1}
+  .rec-card:active{filter:brightness(.97)}
+  .rc-top{display:flex; align-items:flex-start; justify-content:space-between; gap:10px}
+  .rc-date{font-size:17px; font-weight:700; line-height:1.35; white-space:nowrap}
+  .rc-sub{font-size:12.5px; color:var(--faint); margin-top:2px}
+  .rc-tags{display:flex; flex-wrap:wrap; gap:5px; justify-content:flex-end; flex:none; max-width:46%}
+  .rc-tags .tag{margin-right:0}
+  .rc-metrics{display:flex; flex-wrap:wrap; gap:7px; margin-top:11px}
+  .metric{display:inline-flex; align-items:baseline; gap:4px; background:var(--card); border:1px solid var(--line); border-radius:11px; padding:6px 10px; font-size:12px; color:var(--sub)}
+  .metric b{font-size:15px; color:var(--ink); font-variant-numeric:tabular-nums}
+  .metric.late-m b{color:var(--danger)}
+  .metric small{color:var(--faint); font-size:11px}
+  .rc-detail{margin-top:10px; font-size:13.5px; line-height:1.65; color:var(--sub); word-break:break-word; white-space:pre-wrap}
+  .rc-chev{position:absolute; right:12px; bottom:12px; color:var(--faint); width:16px; height:16px}
+  .rc-chev svg{width:16px;height:16px}
   :root[data-theme="dark"]{color-scheme:dark;--bg:#1d1218;--card:#2a1a22;--ink:#f3e6ec;--sub:#c4a3b2;--faint:#96707f;--line:#3d2733;--accent:#e58cae;--accent-ink:#2a121e;--accent-soft:#3d2230;--danger:#ff6b6b;--danger-soft:#4a1f24;--warn:#d9b26a;--warn-soft:#332b1c;--ok:#93c2a4;--ok-soft:#1f2d24;--field:#24161e;--shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25)}
   :root[data-theme="light"]{color-scheme:light;--bg:#f6eef0;--card:#fffafb;--ink:#38222e;--sub:#7d5f6d;--faint:#a98a96;--line:#ecdde2;--accent:#8e2f4f;--accent-ink:#fff;--accent-soft:#f7e3ea;--danger:#c81e1e;--danger-soft:#fde3e3;--warn:#9a6a1f;--warn-soft:#f6ecd7;--ok:#3d6b4f;--ok-soft:#e6efe8;--field:#fbf3f5;--shadow:0 1px 2px rgba(56,34,46,.05),0 10px 28px rgba(142,47,79,.08)}
   .app{padding-bottom:96px}
@@ -690,17 +711,23 @@ function renderApp(keepScroll){
   function rowHtml(r, idx){
     var c=cycles[r.id], stt=statusOf(asc, idx, cycles);
     var late=stt&&stt.kind==="late";
-    var dateHtml='<span class="d-main">'+fmtMain(r.start)+(r.end?" – "+fmtMain(r.end):" – 还没走")+'</span>'+
-      '<div class="d-sub">'+fmtSub(r.start)+(r.end?" · 共 "+(diffDays(r.start,r.end)+1)+" 天":(diffDays(r.start,today)>=0?" · 第 "+(diffDays(r.start,today)+1)+" 天":""))+'</div>';
-    var detailHtml=(stt?'<span class="tag '+stt.kind+'">'+stt.text+'</span>':"")+
-      (idx===asc.length-1 && asc.length>1?'<span class="tag latest">最新</span>':"")+
+    var note=r.note||"", orig=null;
+    var m=note.match(/原记周期\s*(\d+)\s*天[；;，,]?\s*/);
+    if(m){ orig=m[1]; note=note.replace(m[0],"").trim(); }
+    var tags=(idx===asc.length-1 && asc.length>1?'<span class="tag latest">最新</span>':"")+
+      (stt?'<span class="tag '+stt.kind+'">'+stt.text+'</span>':"")+
       (r.flow?'<span class="tag ok">量·'+esc(r.flow)+'</span>':"")+(r.mood?'<span class="tag early">'+esc(r.mood)+'</span>':"")+
-      (r.pain?'<span class="tag late">痛感 '+r.pain+'/10</span>':"")+
-      ((r.symptoms&&r.symptoms.length)?esc(r.symptoms.join("、"))+" ":"")+esc(r.note||"");
-    return '<button type="button" class="rec'+(late?" late-row":"")+'" data-id="'+esc(r.id)+'" aria-label="编辑 '+esc(fmtFull(r.start))+' 开始的记录">'+
-      '<span class="row-main"><span>'+dateHtml+'</span>'+
-      (c==null?'<span class="cycle none">—</span>':'<span class="cycle'+(late?" late-c":"")+'">'+c+'<small>天</small></span>')+
-      '<span class="rec-detail">'+(detailHtml||"—")+'</span><span class="chev">'+SVG.chev+'</span></span></button>';
+      (r.pain?'<span class="tag late">痛感 '+r.pain+'/10</span>':"");
+    var dur=r.end?(diffDays(r.start,r.end)+1):null;
+    var metrics='<span class="metric'+(late?" late-m":"")+'">周期 <b>'+(c==null?"—":c)+'</b>天'+(orig&&String(c)!==orig?'<small>原记 '+orig+' 天</small>':"")+'</span>'+
+      '<span class="metric">经期 <b>'+(dur==null?"进行中":dur)+'</b>'+(dur==null?"":"天")+'</span>';
+    var detail=((r.symptoms&&r.symptoms.length)?esc(r.symptoms.join("、"))+(note?" · ":""):"")+esc(note);
+    return '<button type="button" class="rec rec-card'+(late?" late-row":"")+'" data-id="'+esc(r.id)+'" aria-label="编辑 '+esc(fmtFull(r.start))+' 开始的记录">'+
+      '<span class="rc-top"><span><span class="rc-date">'+fmtMain(r.start)+(r.end?" – "+fmtMain(r.end):" – 还没走")+'</span>'+
+      '<div class="rc-sub">'+fmtSub(r.start)+'</div></span><span class="rc-tags">'+tags+'</span></span>'+
+      '<span class="rc-metrics">'+metrics+'</span>'+
+      (detail?'<div class="rc-detail">'+detail+'</div>':"")+
+      '<span class="rc-chev">'+SVG.chev+'</span></button>';
   }
   var years=[], byYear={};
   asc.forEach(function(r,idx){ var yy=r.start.slice(0,4); if(!byYear[yy]){byYear[yy]=[];years.push(yy);} byYear[yy].push(idx); });
@@ -719,7 +746,7 @@ function renderApp(keepScroll){
       else if(/^[0-9]{4}$/.test(settings.defaultYear)) openAttr=(yy===settings.defaultYear)?" open":"";
       else openAttr=(yy===years[0])?" open":"";
       return '<details class="year" id="year-'+yy+'"'+openAttr+'><summary><span>'+yy+' 年</span><span class="y-sub">'+byYear[yy].length+' 条 · 点开/收起</span></summary>'+
-        '<section class="card"><div class="col-head"><span>日期</span><span class="c-cycle">周期</span><span>细节</span><span></span></div>'+rows+'</section></details>';
+        '<section class="card rec-list">'+rows+'</section></details>';
     }).join("");
   } else {
     listHtml='<section class="card"><div class="empty"><p>这里还是空的</p><p class="e-sub">点「来了」记今天，或「手动添加」补以前的日期。</p></div></section>';
