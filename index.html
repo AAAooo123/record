@@ -1,0 +1,776 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<title>记录</title>
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="记录" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f2f4f7" />
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101318" />
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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" />
+<link rel="icon" type="image/png" href="data:image/png;base64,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" />
+<style>
+  :root{
+    color-scheme: light dark;
+    --bg:#f2f4f7; --card:#ffffff; --ink:#1c2430; --sub:#6b7686; --faint:#98a2b3;
+    --line:#e5e9ef; --accent:#4a668c; --accent-ink:#ffffff; --accent-soft:#e8edf4;
+    --danger:#b3452f; --danger-soft:#f7eae6; --field:#f6f8fa; --shadow:0 1px 2px rgba(28,36,48,.05),0 8px 24px rgba(28,36,48,.06);
+    --sheet-shadow:0 -8px 40px rgba(16,20,28,.18);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#101318; --card:#1a1f27; --ink:#e8ecf2; --sub:#9aa5b5; --faint:#6d7889;
+      --line:#272e3a; --accent:#8fa9c9; --accent-ink:#121a26; --accent-soft:#232c3b;
+      --danger:#e08a74; --danger-soft:#33231f; --field:#141922; --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
+      --sheet-shadow:0 -8px 40px rgba(0,0,0,.5);
+    }
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font:16px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    padding-top:env(safe-area-inset-top,0px);
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+    min-height:100dvh;
+  }
+  button{font:inherit; color:inherit; background:none; border:0; cursor:pointer; min-height:44px}
+  input,textarea{font:inherit; color:var(--ink)}
+  :focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+
+  /* ---------- lock / setup ---------- */
+  .lock-wrap{min-height:100dvh; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:32px 24px calc(32px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))}
+  .lock-box{width:100%; max-width:340px; display:flex; flex-direction:column; align-items:stretch}
+  .lock-icon{width:76px; height:76px; border-radius:18px; align-self:center; box-shadow:var(--shadow)}
+  .lock-title{font-size:22px; font-weight:600; text-align:center; margin:18px 0 4px; letter-spacing:.02em}
+  .lock-sub{color:var(--sub); font-size:14px; text-align:center; margin:0 0 26px}
+  .field-label{font-size:13px; color:var(--sub); margin:0 2px 6px}
+  .pw-row{position:relative; margin-bottom:14px}
+  .pw-input{
+    width:100%; height:52px; padding:0 64px 0 16px; font-size:17px;
+    background:var(--card); border:1px solid var(--line); border-radius:14px; box-shadow:var(--shadow);
+    -webkit-appearance:none; appearance:none;
+  }
+  .pw-input::placeholder{color:var(--faint)}
+  .pw-input:disabled{opacity:.55}
+  .pw-toggle{position:absolute; right:6px; top:4px; height:44px; min-width:52px; color:var(--sub); font-size:13px; border-radius:10px}
+  .lock-error{min-height:22px; color:var(--danger); font-size:14px; text-align:center; margin:2px 0 10px}
+  .lock-hint{color:var(--faint); font-size:13px; text-align:center; margin:-4px 0 14px; min-height:20px}
+  .lock-note{
+    background:var(--accent-soft); color:var(--ink); border-radius:12px;
+    font-size:14px; padding:12px 14px; margin:0 0 18px; text-align:center;
+  }
+  .btn-primary{
+    height:52px; border-radius:14px; background:var(--accent); color:var(--accent-ink);
+    font-size:17px; font-weight:600; width:100%;
+  }
+  .btn-primary:disabled{opacity:.5; cursor:default}
+  .btn-text{color:var(--sub); font-size:14px; padding:10px 16px; align-self:center; margin-top:14px; min-height:44px}
+  .shake{animation:shake .36s ease}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}55%{transform:translateX(6px)}80%{transform:translateX(-3px)}}
+  @media (prefers-reduced-motion: reduce){ .shake{animation:none} .sheet,.scrim{animation:none !important} }
+
+  /* ---------- app ---------- */
+  .app{max-width:560px; margin:0 auto; padding:20px 18px 8px}
+  .app-head{display:flex; align-items:center; justify-content:space-between; margin:6px 2px 18px}
+  .app-head h1{font-size:26px; font-weight:700; margin:0; letter-spacing:.02em}
+  .lock-btn{
+    display:inline-flex; align-items:center; gap:6px; color:var(--sub); font-size:14px;
+    background:var(--card); border:1px solid var(--line); border-radius:999px; padding:0 16px; height:40px; min-height:40px;
+  }
+  .lock-btn svg{width:15px;height:15px}
+  .status-card{background:var(--card); border-radius:20px; box-shadow:var(--shadow); padding:22px 20px 20px; margin-bottom:14px}
+  .status-main{font-size:20px; font-weight:600; margin:0}
+  .status-main .num{color:var(--accent)}
+  .status-sub{color:var(--sub); font-size:14px; margin:5px 0 0}
+  .quick{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:18px}
+  .quick button{
+    height:58px; border-radius:16px; font-size:18px; font-weight:600;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0; line-height:1.2;
+  }
+  .quick .q-sub{font-size:11px; font-weight:400; opacity:.75}
+  .quick .on{background:var(--accent); color:var(--accent-ink)}
+  .quick .off{background:var(--field); color:var(--faint); border:1px solid var(--line); cursor:default}
+  .section-head{display:flex; align-items:center; justify-content:space-between; margin:22px 4px 10px}
+  .section-head h2{font-size:15px; font-weight:600; color:var(--sub); margin:0; letter-spacing:.04em}
+  .add-btn{color:var(--accent); font-size:15px; font-weight:600; padding:0 8px; min-height:40px; display:inline-flex; align-items:center; gap:4px}
+  .add-btn svg{width:16px;height:16px}
+  .card{background:var(--card); border-radius:20px; box-shadow:var(--shadow); overflow:hidden}
+  .col-head,.row-main{display:grid; grid-template-columns:1fr 1fr 72px 20px; gap:10px; align-items:center}
+  .col-head{padding:13px 18px 9px; color:var(--faint); font-size:12px; letter-spacing:.08em; border-bottom:1px solid var(--line)}
+  .col-head .c-cycle{text-align:right}
+  .rec{width:100%; text-align:left; padding:14px 18px; border-bottom:1px solid var(--line); display:block; min-height:0}
+  .rec:last-child{border-bottom:0}
+  .rec:active{background:var(--field)}
+  .d-main{font-size:16px; font-weight:600; white-space:nowrap}
+  .d-sub{font-size:12px; color:var(--faint); white-space:nowrap; margin-top:1px}
+  .d-empty{color:var(--faint); font-size:15px}
+  .d-going{color:var(--accent); font-size:14px; font-weight:600}
+  .cycle{text-align:right; font-size:16px; font-weight:600; font-variant-numeric:tabular-nums; white-space:nowrap}
+  .cycle small{font-size:12px; color:var(--faint); font-weight:400; margin-left:2px}
+  .cycle.none{color:var(--faint); font-weight:400}
+  .chev{color:var(--faint); display:flex; justify-content:flex-end}
+  .chev svg{width:16px;height:16px}
+  .rec-note{grid-column:1/-1; color:var(--sub); font-size:13px; margin-top:7px; white-space:pre-wrap; word-break:break-word}
+  .empty{padding:38px 24px; text-align:center; color:var(--sub); font-size:15px}
+  .empty p{margin:0 0 6px}
+  .empty .e-sub{color:var(--faint); font-size:13px}
+  .menu-row{
+    width:100%; display:flex; align-items:center; gap:12px; padding:6px 18px; min-height:56px;
+    text-align:left; border-bottom:1px solid var(--line); font-size:16px;
+  }
+  .menu-row:last-child{border-bottom:0}
+  .menu-row:active{background:var(--field)}
+  .menu-row .m-icon{width:34px;height:34px;border-radius:10px;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center;flex:none}
+  .menu-row .m-icon svg{width:18px;height:18px}
+  .menu-row .m-text{flex:1}
+  .menu-row .m-sub{display:block; font-size:12px; color:var(--faint); margin-top:1px}
+  .foot-note{color:var(--faint); font-size:13px; text-align:center; line-height:1.7; padding:26px 28px 18px; margin:0}
+
+  /* ---------- sheet / modal ---------- */
+  .scrim{position:fixed; inset:0; background:rgba(13,17,24,.45); z-index:40; animation:fade .18s ease}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  .sheet{
+    position:fixed; left:0; right:0; bottom:0; z-index:41; background:var(--card);
+    border-radius:24px 24px 0 0; box-shadow:var(--sheet-shadow);
+    padding:12px 20px calc(20px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    animation:up .24s cubic-bezier(.32,.72,.24,1); max-height:92dvh; overflow-y:auto;
+  }
+  @keyframes up{from{transform:translateY(36px); opacity:.4}to{transform:none; opacity:1}}
+  @media (min-width:640px){
+    .sheet{left:50%; right:auto; bottom:auto; top:50%; transform:translate(-50%,-50%); width:420px; border-radius:24px; animation:fade .18s ease; padding-bottom:20px}
+  }
+  .grab{width:38px;height:5px;border-radius:3px;background:var(--line);margin:2px auto 14px}
+  @media (min-width:640px){.grab{display:none}}
+  .sheet h3{font-size:19px; font-weight:700; margin:0 0 4px}
+  .sheet .s-sub{color:var(--sub); font-size:14px; margin:0 0 18px}
+  .f-label{display:block; font-size:13px; color:var(--sub); margin:14px 2px 6px}
+  .f-input{
+    width:100%; min-height:52px; padding:12px 16px; font-size:16px;
+    background:var(--field); border:1px solid var(--line); border-radius:14px;
+    -webkit-appearance:none; appearance:none;
+  }
+  textarea.f-input{min-height:84px; resize:vertical; line-height:1.5}
+  input[type="date"].f-input{height:52px}
+  .s-error{min-height:22px; color:var(--danger); font-size:14px; margin:10px 2px 2px}
+  .s-actions{display:grid; grid-template-columns:1fr 1.4fr; gap:12px; margin-top:14px}
+  .btn-ghost{height:52px; border-radius:14px; background:var(--field); border:1px solid var(--line); font-size:16px; font-weight:600}
+  .btn-danger{height:52px; border-radius:14px; background:var(--danger); color:#fff; font-size:16px; font-weight:600; width:100%}
+  @media (prefers-color-scheme: dark){.btn-danger{color:#1d100c}}
+  .delete-row{margin-top:16px; text-align:center}
+  .delete-btn{color:var(--danger); font-size:15px; padding:10px 20px; min-height:44px}
+
+  /* ---------- toast ---------- */
+  .toast{
+    position:fixed; left:50%; transform:translateX(-50%); z-index:60;
+    bottom:calc(22px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    background:var(--ink); color:var(--bg); border-radius:14px; padding:8px 8px 8px 18px;
+    display:flex; align-items:center; gap:10px; font-size:14px; box-shadow:0 10px 32px rgba(0,0,0,.28);
+    max-width:calc(100vw - 32px); animation:fade .18s ease;
+  }
+  .toast .t-msg{padding:6px 0}
+  .toast button{color:inherit; font-weight:700; padding:0 14px; min-height:40px; border-radius:10px; background:rgba(127,140,160,.28); flex:none}
+</style>
+</head>
+<body>
+<div id="screen"></div>
+<div id="modalRoot"></div>
+<div id="toastRoot" aria-live="polite"></div>
+<input type="file" id="filePick" accept=".json,application/json,text/plain" hidden />
+<noscript><p style="text-align:center;padding:48px 24px">需要开启 JavaScript 才能使用。</p></noscript>
+
+<script>
+"use strict";
+/* 记录 — 空壳版：没有任何预置数据。记录只存这台设备的浏览器本地，
+   用使用者自己设置的口令派生密钥（PBKDF2 + AES-GCM）加密，页面不发任何网络请求。 */
+
+var VAULT_KEY = "jilu.vault.v1";
+var LOCK_KEY  = "jilu.lock.v1";
+var ITERATIONS = 600000;
+var ICON = document.querySelector('link[rel="apple-touch-icon"]').href;
+
+var records = [];        // [{id,start,end,note}]，仅解锁后存在内存里
+var aesKey = null;       // CryptoKey
+var vaultSalt = null;    // Uint8Array
+var vaultIter = ITERATIONS;
+var passMem = "";        // 解锁期间留在内存，导入加密备份时先试它；锁定时清掉
+var pendingRecords = null; // 设置口令前先导入的明文记录
+var suppressLock = false;  // 文件选择器打开期间别误锁
+var importCtx = "app";
+var countdownTimer = null;
+
+var $ = function(s, r){ return (r||document).querySelector(s); };
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function uid(){ return (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36)+Math.random().toString(36).slice(2,10)); }
+
+/* ---------- 日期 ---------- */
+function todayStr(){ var d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function isDateStr(s){
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(s||"")) return false;
+  var p=s.split("-").map(Number), d=new Date(Date.UTC(p[0],p[1]-1,p[2]));
+  return d.getUTCFullYear()===p[0] && d.getUTCMonth()===p[1]-1 && d.getUTCDate()===p[2];
+}
+function utc(s){ var p=s.split("-").map(Number); return Date.UTC(p[0],p[1]-1,p[2]); }
+function diffDays(a,b){ return Math.round((utc(b)-utc(a))/86400000); } // b - a
+var WEEK=["周日","周一","周二","周三","周四","周五","周六"];
+function fmtMain(s){ var p=s.split("-").map(Number); return p[1]+"月"+p[2]+"日"; }
+function fmtSub(s){ var p=s.split("-").map(Number); return p[0]+" · "+WEEK[new Date(utc(s)).getUTCDay()]; }
+function fmtFull(s){ var p=s.split("-").map(Number); return p[0]+"年"+p[1]+"月"+p[2]+"日"; }
+
+/* ---------- 本地存储 ---------- */
+function storeGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+function storeSet(k,v){ localStorage.setItem(k,v); }
+function storeDel(k){ try{ localStorage.removeItem(k); }catch(e){} }
+function readVault(){
+  var raw = storeGet(VAULT_KEY); if(!raw) return null;
+  try{ var v=JSON.parse(raw); return (v && v.salt && v.iv && v.data) ? v : null; }catch(e){ return null; }
+}
+function readLock(){
+  try{ var l=JSON.parse(storeGet(LOCK_KEY)||"{}"); return {fails:l.fails||0, until:l.until||0}; }
+  catch(e){ return {fails:0, until:0}; }
+}
+function writeLock(l){ try{ storeSet(LOCK_KEY, JSON.stringify(l)); }catch(e){} }
+
+/* ---------- 加密 ---------- */
+function b64(bytes){ var s=""; bytes.forEach(function(b){ s+=String.fromCharCode(b); }); return btoa(s); }
+function unb64(s){ var bin=atob(s), a=new Uint8Array(bin.length); for(var i=0;i<bin.length;i++) a[i]=bin.charCodeAt(i); return a; }
+
+async function deriveKey(pass, salt, iterations){
+  var material = await crypto.subtle.importKey("raw", new TextEncoder().encode(pass), "PBKDF2", false, ["deriveKey"]);
+  return crypto.subtle.deriveKey(
+    {name:"PBKDF2", salt:salt, iterations:iterations, hash:"SHA-256"},
+    material, {name:"AES-GCM", length:256}, false, ["encrypt","decrypt"]);
+}
+async function encryptVault(key, salt, iterations, plainObj){
+  var iv = crypto.getRandomValues(new Uint8Array(12));
+  var ct = await crypto.subtle.encrypt({name:"AES-GCM", iv:iv}, key, new TextEncoder().encode(JSON.stringify(plainObj)));
+  return {v:1, kdf:"PBKDF2-SHA256", iterations:iterations, salt:b64(salt), iv:b64(iv), data:b64(new Uint8Array(ct))};
+}
+async function decryptVault(pass, vault){
+  var salt = unb64(vault.salt), iter = vault.iterations || ITERATIONS;
+  var key = await deriveKey(pass, salt, iter);
+  var pt = await crypto.subtle.decrypt({name:"AES-GCM", iv:unb64(vault.iv)}, key, unb64(vault.data));
+  return {obj: JSON.parse(new TextDecoder().decode(pt)), key:key, salt:salt, iter:iter};
+}
+async function persist(){
+  var vault = await encryptVault(aesKey, vaultSalt, vaultIter, {v:1, records:records, updatedAt:new Date().toISOString()});
+  storeSet(VAULT_KEY, JSON.stringify(vault));
+  return vault;
+}
+
+/* ---------- 记录整理 ---------- */
+function cleanRecords(list){
+  var out=[], seen={};
+  (Array.isArray(list)?list:[]).forEach(function(r){
+    if(!r || typeof r!=="object") return;
+    var start = String(r.start||r.startDate||r.start_date||r.begin||r.from||r.date||"").trim().replace(/\//g,"-");
+    var end   = String(r.end||r.endDate||r.end_date||r.finish||r.to||"").trim().replace(/\//g,"-");
+    var note  = String(r.note||r.remark||r.notes||r.memo||"");
+    if(!isDateStr(start)) return;
+    if(end && (!isDateStr(end) || diffDays(start,end)<0)) end="";
+    if(seen[start]) return;
+    seen[start]=1;
+    out.push({id: (typeof r.id==="string"&&r.id)?r.id:uid(), start:start, end:end, note:note});
+  });
+  out.sort(function(a,b){ return a.start<b.start?-1:1; });
+  return out;
+}
+function sortedAsc(){ return records.slice().sort(function(a,b){ return a.start<b.start?-1:1; }); }
+function cycleMap(asc){
+  var m={};
+  asc.forEach(function(r,i){ m[r.id] = i===0 ? null : diffDays(asc[i-1].start, r.start); });
+  return m;
+}
+
+/* ---------- 通用 UI ---------- */
+function toast(msg, actionLabel, actionFn){
+  var root=$("#toastRoot"); root.innerHTML="";
+  var t=document.createElement("div"); t.className="toast";
+  t.innerHTML='<span class="t-msg">'+esc(msg)+"</span>"+(actionLabel?'<button type="button">'+esc(actionLabel)+"</button>":"");
+  root.appendChild(t);
+  var kill=function(){ if(t.parentNode) t.remove(); };
+  if(actionLabel) t.querySelector("button").addEventListener("click", function(){ kill(); actionFn(); });
+  setTimeout(kill, actionLabel?6000:3200);
+}
+function closeSheet(){ $("#modalRoot").innerHTML=""; }
+function openSheet(html){
+  $("#modalRoot").innerHTML = '<div class="scrim"></div><div class="sheet" role="dialog" aria-modal="true"><div class="grab"></div>'+html+"</div>";
+  $(".scrim").addEventListener("click", closeSheet);
+  return $(".sheet");
+}
+function confirmSheet(o){
+  var s=openSheet(
+    "<h3>"+esc(o.title)+"</h3>"+(o.body?'<p class="s-sub">'+esc(o.body)+"</p>":"")+
+    '<div class="s-actions"><button type="button" class="btn-ghost" data-x="cancel">取消</button>'+
+    '<button type="button" class="'+(o.danger?"btn-danger":"btn-primary")+'" data-x="ok">'+esc(o.okText||"确认")+"</button></div>");
+  $('[data-x="cancel"]',s).addEventListener("click", closeSheet);
+  $('[data-x="ok"]',s).addEventListener("click", function(){ closeSheet(); o.onOk(); });
+}
+var SVG={
+  lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>',
+  plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+  chev:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg>',
+  down:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0 4.5-4.5M12 15 7.5 10.5"/><path d="M4.5 19.5h15"/></svg>',
+  up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4m0 0 4.5 4.5M12 4 7.5 8.5"/><path d="M4.5 19.5h15"/></svg>',
+  key:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="14.5" r="4.5"/><path d="m11.2 11.3 8.3-8.3M16.5 6l3 3M13.5 9l2.5 2.5"/></svg>'
+};
+function pwRow(id, ph, autocomplete){
+  return '<div class="pw-row"><input class="pw-input" id="'+id+'" type="password" placeholder="'+esc(ph)+'" autocomplete="'+(autocomplete||"off")+'" autocapitalize="off" autocorrect="off" spellcheck="false" />'+
+         '<button type="button" class="pw-toggle" data-toggle="'+id+'" aria-label="显示或隐藏口令">显示</button></div>';
+}
+function wireToggles(root){
+  (root||document).querySelectorAll("[data-toggle]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var i=document.getElementById(b.dataset.toggle);
+      i.type = i.type==="password" ? "text" : "password";
+      b.textContent = i.type==="password" ? "显示" : "隐藏";
+      i.focus();
+    });
+  });
+}
+function cryptoOK(){ return !!(window.crypto && crypto.subtle && window.isSecureContext !== false); }
+function renderUnsupported(){
+  $("#screen").innerHTML =
+    '<div class="lock-wrap"><div class="lock-box">'+
+    '<img class="lock-icon" src="'+ICON+'" alt="" /><h1 class="lock-title">记录</h1>'+
+    '<p class="lock-sub">当前打开方式不支持加密存储。<br>请用 https 链接在浏览器里打开这个页面。</p>'+
+    "</div></div>";
+}
+
+/* ---------- 锁定 / 设置 ---------- */
+function lock(){
+  records=[]; aesKey=null; vaultSalt=null; passMem=""; pendingRecords=null;
+  closeSheet(); $("#toastRoot").innerHTML="";
+  renderUnlock();
+}
+function renderUnlock(){
+  clearInterval(countdownTimer);
+  $("#screen").innerHTML =
+    '<div class="lock-wrap"><form class="lock-box" id="unlockForm" autocomplete="off">'+
+      '<img class="lock-icon" src="'+ICON+'" alt="" />'+
+      '<h1 class="lock-title">记录</h1><p class="lock-sub">输入口令</p>'+
+      pwRow("pw","口令")+
+      '<p class="lock-error" id="lockErr" role="alert"></p>'+
+      '<button type="submit" class="btn-primary" id="unlockBtn">解锁</button>'+
+      '<button type="button" class="btn-text" id="forgotBtn">忘记口令？</button>'+
+    "</form></div>";
+  wireToggles();
+  var input=$("#pw"), btn=$("#unlockBtn"), err=$("#lockErr");
+
+  function refreshLockout(){
+    var l=readLock(), left=Math.ceil((l.until-Date.now())/1000);
+    if(left>0){
+      input.disabled=true; btn.disabled=true;
+      err.textContent="试的次数太多了，请在 "+left+" 秒后再试";
+      return true;
+    }
+    if(l.until){ writeLock({fails:0, until:0}); }
+    input.disabled=false; btn.disabled=false;
+    if(/秒后再试/.test(err.textContent)) err.textContent="";
+    return false;
+  }
+  if(refreshLockout()){
+    countdownTimer=setInterval(function(){ if(!refreshLockout()){ clearInterval(countdownTimer); input.focus(); } }, 500);
+  } else { setTimeout(function(){ input.focus(); }, 60); }
+
+  $("#unlockForm").addEventListener("submit", async function(e){
+    e.preventDefault();
+    if(refreshLockout()) return;
+    var pass=input.value;
+    if(!pass){ err.textContent="请先输入口令"; return; }
+    var vault=readVault();
+    if(!vault){ renderSetup(); return; }
+    btn.disabled=true; btn.textContent="解锁中…"; err.textContent="";
+    try{
+      var r=await decryptVault(pass, vault);
+      writeLock({fails:0, until:0});
+      aesKey=r.key; vaultSalt=r.salt; vaultIter=r.iter; passMem=pass;
+      records=cleanRecords(r.obj.records);
+      renderApp();
+    }catch(ex){
+      var l=readLock(); l.fails=(l.fails||0)+1;
+      input.value="";
+      if(l.fails>=5){
+        l={fails:0, until:Date.now()+30000}; writeLock(l);
+        btn.textContent="解锁";
+        refreshLockout();
+        countdownTimer=setInterval(function(){ if(!refreshLockout()){ clearInterval(countdownTimer); input.focus(); } }, 500);
+      }else{
+        writeLock(l);
+        err.textContent = l.fails>=3 ? "口令不对，还可尝试 "+(5-l.fails)+" 次" : "口令不对";
+        btn.disabled=false; btn.textContent="解锁";
+        var box=$(".lock-box"); box.classList.remove("shake"); void box.offsetWidth; box.classList.add("shake");
+        input.focus();
+      }
+    }
+  });
+
+  $("#forgotBtn").addEventListener("click", function(){
+    var s=openSheet(
+      "<h3>忘记口令</h3>"+
+      '<p class="s-sub">口令没有存在任何地方，忘了就找不回来，手机里的记录也解不开。如果之前导出过备份，可以用备份覆盖；没有备份，只能清除本机数据重新开始。</p>'+
+      '<div class="card" style="box-shadow:none;border:1px solid var(--line)">'+
+        '<button type="button" class="menu-row" id="fImport"><span class="m-icon">'+SVG.up+'</span><span class="m-text">导入备份覆盖<span class="m-sub">加密备份需要它原来的口令</span></span><span class="chev">'+SVG.chev+"</span></button>"+
+        '<button type="button" class="menu-row" id="fWipe"><span class="m-text" style="color:var(--danger)">清除本机数据，重新开始</span></button>'+
+      "</div>"+
+      '<div class="s-actions" style="grid-template-columns:1fr"><button type="button" class="btn-ghost" id="fCancel">取消</button></div>');
+    $("#fCancel",s).addEventListener("click", closeSheet);
+    $("#fImport",s).addEventListener("click", function(){ closeSheet(); startImport("forgot"); });
+    $("#fWipe",s).addEventListener("click", function(){
+      confirmSheet({title:"清除本机数据？", body:"这台手机上的全部记录会被删掉，删了就恢复不了。", okText:"确认清除", danger:true,
+        onOk:function(){ storeDel(VAULT_KEY); storeDel(LOCK_KEY); pendingRecords=null; renderSetup(); toast("已清除，可以重新设置口令"); }});
+    });
+  });
+}
+
+function renderSetup(){
+  clearInterval(countdownTimer);
+  var pending = pendingRecords && pendingRecords.length;
+  $("#screen").innerHTML =
+    '<div class="lock-wrap"><form class="lock-box" id="setupForm" autocomplete="off">'+
+      '<img class="lock-icon" src="'+ICON+'" alt="" />'+
+      '<h1 class="lock-title">记录</h1><p class="lock-sub">先给这台手机设置一个口令</p>'+
+      (pending ? '<p class="lock-note">已读取备份里的 '+pendingRecords.length+' 条记录，设置好口令就会加密保存。</p>' : "")+
+      '<p class="field-label">口令（至少 4 位，建议 6 位以上）</p>'+
+      pwRow("pw1","设置口令")+
+      '<p class="field-label">再输一次</p>'+
+      pwRow("pw2","确认口令")+
+      '<p class="lock-hint" id="setupHint"></p>'+
+      '<p class="lock-error" id="setupErr" role="alert"></p>'+
+      '<button type="submit" class="btn-primary" id="setupBtn">设置口令并进入</button>'+
+      '<button type="button" class="btn-text" id="setupImport">已有备份？导入备份</button>'+
+    "</form></div>";
+  wireToggles();
+  var i1=$("#pw1"), i2=$("#pw2"), err=$("#setupErr"), hint=$("#setupHint"), btn=$("#setupBtn");
+  i1.addEventListener("input", function(){
+    var n=[...i1.value].length;
+    hint.textContent = (n>=4 && n<6) ? "能用，但 6 位以上更稳妥" : (n>0 && n<4 ? "至少 4 位" : "");
+  });
+  $("#setupImport").addEventListener("click", function(){ startImport("setup"); });
+  $("#setupForm").addEventListener("submit", async function(e){
+    e.preventDefault();
+    var p1=i1.value, p2=i2.value;
+    if([...p1].length<4){ err.textContent="口令至少 4 位，建议 6 位以上"; i1.focus(); return; }
+    if(p1!==p2){ err.textContent="两次输入不一致，再确认一下"; i2.value=""; i2.focus(); return; }
+    btn.disabled=true; btn.textContent="正在设置…"; err.textContent="";
+    try{
+      vaultSalt=crypto.getRandomValues(new Uint8Array(16));
+      vaultIter=ITERATIONS;
+      aesKey=await deriveKey(p1, vaultSalt, vaultIter);
+      passMem=p1;
+      records=pendingRecords?cleanRecords(pendingRecords):[];
+      pendingRecords=null;
+      await persist();
+      writeLock({fails:0, until:0});
+      renderApp();
+      toast(records.length ? "口令已设置，备份的 "+records.length+" 条记录已保存" : "口令已设置。口令忘了找不回来，请记牢");
+    }catch(ex){
+      btn.disabled=false; btn.textContent="设置口令并进入";
+      err.textContent="这台设备没能保存本地数据，可能是浏览器禁止了网站数据";
+    }
+  });
+  setTimeout(function(){ i1.focus(); }, 60);
+}
+
+/* ---------- 主界面 ---------- */
+function statusInfo(asc){
+  if(!asc.length) return {main:"还没有记录", sub:"点下面的按钮记第一条，或者从备份导入。"};
+  var last=asc[asc.length-1], today=todayStr();
+  var intervals=[]; for(var i=1;i<asc.length;i++) intervals.push(diffDays(asc[i-1].start, asc[i].start));
+  var avg = intervals.length ? Math.round(intervals.reduce(function(a,b){return a+b;},0)/intervals.length) : null;
+  var tail = "共 "+asc.length+" 条"+(avg?" · 平均周期 "+avg+" 天":"");
+  if(!last.end){
+    var n=diffDays(last.start, today);
+    if(n<0) return {main:"最近一条从 "+fmtFull(last.start)+" 开始", sub:tail};
+    return {main:'进行中 · 今天是第 <span class="num">'+(n+1)+"</span> 天", sub:"从 "+fmtFull(last.start)+" 开始 · "+tail};
+  }
+  var d=diffDays(last.start, today);
+  if(d<0) return {main:"最近一条从 "+fmtFull(last.start)+" 开始", sub:tail};
+  return {main:'距上次开始 <span class="num">'+d+"</span> 天", sub:"上次 "+fmtMain(last.start)+" 来、"+fmtMain(last.end)+" 走 · "+tail};
+}
+
+function renderApp(keepScroll){
+  var y = keepScroll ? window.scrollY : 0;
+  var asc=sortedAsc(), cycles=cycleMap(asc), desc=asc.slice().reverse();
+  var last=asc.length?asc[asc.length-1]:null;
+  var open = last && !last.end;
+  var st=statusInfo(asc);
+  var today=todayStr();
+
+  var rows = desc.map(function(r){
+    var c=cycles[r.id];
+    var endHtml = r.end
+      ? '<div class="d-main">'+fmtMain(r.end)+'</div><div class="d-sub">'+fmtSub(r.end)+" · 共 "+(diffDays(r.start,r.end)+1)+" 天</div>"
+      : '<div class="d-going">还没走</div><div class="d-sub">'+(diffDays(r.start,today)>=0 ? "第 "+(diffDays(r.start,today)+1)+" 天" : "还没到开始日期")+"</div>";
+    return '<button type="button" class="rec" data-id="'+esc(r.id)+'" aria-label="编辑 '+esc(fmtFull(r.start))+' 开始的记录">'+
+      '<span class="row-main">'+
+        "<span>"+'<span class="d-main">'+fmtMain(r.start)+'</span><div class="d-sub">'+fmtSub(r.start)+"</div></span>"+
+        "<span>"+endHtml+"</span>"+
+        (c==null ? '<span class="cycle none">—</span>' : '<span class="cycle">'+c+"<small>天</small></span>")+
+        '<span class="chev">'+SVG.chev+"</span>"+
+        (r.note ? '<span class="rec-note">'+esc(r.note)+"</span>" : "")+
+      "</span></button>";
+  }).join("");
+
+  $("#screen").innerHTML =
+  '<main class="app">'+
+    '<div class="app-head"><h1>记录</h1><button type="button" class="lock-btn" id="lockBtn">'+SVG.lock+"锁定</button></div>"+
+    '<section class="status-card">'+
+      '<p class="status-main">'+st.main+"</p>"+
+      '<p class="status-sub">'+esc(st.sub)+"</p>"+
+      '<div class="quick">'+
+        '<button type="button" id="btnCame" class="'+(open?"off":"on")+'" '+(open?'aria-disabled="true"':"")+'>来了<span class="q-sub">'+(open?"已有未结束的记录":"记为今天开始")+"</span></button>"+
+        '<button type="button" id="btnGone" class="'+(open?"on":"off")+'" '+(!open?'aria-disabled="true"':"")+'>走了<span class="q-sub">'+(open?"记为今天结束":"没有进行中的记录")+"</span></button>"+
+      "</div>"+
+    "</section>"+
+
+    '<div class="section-head"><h2>全部记录</h2><button type="button" class="add-btn" id="addBtn">'+SVG.plus+"手动添加</button></div>"+
+    (desc.length
+      ? '<section class="card"><div class="col-head"><span>来</span><span>走</span><span class="c-cycle">周期</span><span></span></div>'+rows+"</section>"
+      : '<section class="card"><div class="empty"><p>这里还是空的</p><p class="e-sub">点「来了」记今天，或「手动添加」补以前的日期。</p></div></section>')+
+
+    '<div class="section-head"><h2>备份与口令</h2></div>'+
+    '<section class="card">'+
+      '<button type="button" class="menu-row" id="exportBtn"><span class="m-icon">'+SVG.down+'</span><span class="m-text">导出备份<span class="m-sub">加密的 JSON 文件，需要原口令才能打开</span></span><span class="chev">'+SVG.chev+"</span></button>"+
+      '<button type="button" class="menu-row" id="importBtn"><span class="m-icon">'+SVG.up+'</span><span class="m-text">导入备份<span class="m-sub">用备份文件里的记录替换当前全部记录</span></span><span class="chev">'+SVG.chev+"</span></button>"+
+      '<button type="button" class="menu-row" id="changePwBtn"><span class="m-icon">'+SVG.key+'</span><span class="m-text">修改口令<span class="m-sub">旧备份仍需要旧口令</span></span><span class="chev">'+SVG.chev+"</span></button>"+
+    "</section>"+
+
+    '<p class="foot-note">数据只存在这台手机，清除网站数据会删记录，请定期导出。<br>口令没有存在任何地方，忘了就解不开。</p>'+
+  "</main>";
+
+  $("#lockBtn").addEventListener("click", lock);
+  $("#btnCame").addEventListener("click", function(){ if(open){ toast("上一条还没记结束，先点「走了」或点那条记录编辑"); return; } quickCame(); });
+  $("#btnGone").addEventListener("click", function(){ if(!open){ toast("没有进行中的记录"); return; } quickGone(last); });
+  $("#addBtn").addEventListener("click", function(){ openEditor(null); });
+  document.querySelectorAll(".rec").forEach(function(el){
+    el.addEventListener("click", function(){
+      var r=records.find(function(x){ return x.id===el.dataset.id; });
+      if(r) openEditor(r);
+    });
+  });
+  $("#exportBtn").addEventListener("click", exportBackup);
+  $("#importBtn").addEventListener("click", function(){ startImport("app"); });
+  $("#changePwBtn").addEventListener("click", openChangePw);
+  window.scrollTo(0, y);
+}
+
+async function quickCame(){
+  var today=todayStr();
+  if(records.some(function(r){ return r.start===today; })){ toast("今天已经记过开始了"); return; }
+  var asc=sortedAsc(), last=asc[asc.length-1];
+  if(last && today<last.start){ toast("今天早于最近一条记录，请用手动添加或编辑"); return; }
+  var rec={id:uid(), start:today, end:"", note:""};
+  records.push(rec); await persist(); renderApp(true);
+  toast("已记："+fmtFull(today)+" 来了", "撤销", async function(){
+    records=records.filter(function(r){ return r.id!==rec.id; }); await persist(); renderApp(true);
+  });
+}
+async function quickGone(last){
+  var today=todayStr();
+  if(diffDays(last.start, today)<0){ toast("开始日期还在未来，先点那条记录检查一下"); return; }
+  last.end=today; await persist(); renderApp(true);
+  toast("已记："+fmtFull(today)+" 走了，这次共 "+(diffDays(last.start,today)+1)+" 天", "撤销", async function(){
+    last.end=""; await persist(); renderApp(true);
+  });
+}
+
+/* ---------- 添加 / 编辑 ---------- */
+function openEditor(rec){
+  var isNew=!rec;
+  var s=openSheet(
+    "<h3>"+(isNew?"添加记录":"编辑记录")+"</h3>"+
+    '<label class="f-label" for="fStart">开始日期（来）</label>'+
+    '<input class="f-input" type="date" id="fStart" value="'+esc(rec?rec.start:todayStr())+'" />'+
+    '<label class="f-label" for="fEnd">结束日期（走，可留空）</label>'+
+    '<input class="f-input" type="date" id="fEnd" value="'+esc(rec?rec.end:"")+'" />'+
+    '<label class="f-label" for="fNote">备注</label>'+
+    '<textarea class="f-input" id="fNote" placeholder="可留空">'+esc(rec?rec.note:"")+"</textarea>"+
+    '<p class="s-error" id="fErr" role="alert"></p>'+
+    '<div class="s-actions"><button type="button" class="btn-ghost" id="fCancel">取消</button>'+
+    '<button type="button" class="btn-primary" id="fSave">保存</button></div>'+
+    (isNew?"":'<div class="delete-row"><button type="button" class="delete-btn" id="fDelete">删除这条记录</button></div>'));
+
+  $("#fCancel",s).addEventListener("click", closeSheet);
+  $("#fSave",s).addEventListener("click", async function(){
+    var start=$("#fStart",s).value, end=$("#fEnd",s).value, note=$("#fNote",s).value.trim();
+    var err=$("#fErr",s);
+    if(!isDateStr(start)){ err.textContent="请选择开始日期"; return; }
+    if(end && !isDateStr(end)){ err.textContent="结束日期不对"; return; }
+    if(end && diffDays(start,end)<0){ err.textContent="结束日期不能早于开始日期"; return; }
+    if(records.some(function(r){ return r.start===start && (!rec || r.id!==rec.id); })){
+      err.textContent=fmtFull(start)+" 已经有一条记录了"; return;
+    }
+    if(rec){ rec.start=start; rec.end=end; rec.note=note; }
+    else records.push({id:uid(), start:start, end:end, note:note});
+    await persist(); closeSheet(); renderApp(true);
+    toast(isNew?"已添加":"已保存");
+  });
+  var del=$("#fDelete",s);
+  if(del){
+    var armed=false;
+    del.addEventListener("click", async function(){
+      if(!armed){ armed=true; del.textContent="再点一次确认删除"; del.style.fontWeight="700"; return; }
+      records=records.filter(function(r){ return r.id!==rec.id; });
+      await persist(); closeSheet(); renderApp(true);
+      toast("已删除", "撤销", async function(){ records.push(rec); await persist(); renderApp(true); });
+    });
+  }
+}
+
+function openChangePw(){
+  var s=openSheet(
+    "<h3>修改口令</h3>"+
+    '<p class="s-sub">至少 4 位，建议 6 位以上。改完后，以前导出的备份仍需要旧口令，建议改完马上重新导出一份。</p>'+
+    '<p class="field-label">新口令</p>'+pwRow("cp1","新口令")+
+    '<p class="field-label">再输一次</p>'+pwRow("cp2","确认新口令")+
+    '<p class="s-error" id="cpErr" role="alert"></p>'+
+    '<div class="s-actions"><button type="button" class="btn-ghost" id="cpCancel">取消</button>'+
+    '<button type="button" class="btn-primary" id="cpSave">修改口令</button></div>');
+  wireToggles(s);
+  $("#cpCancel",s).addEventListener("click", closeSheet);
+  $("#cpSave",s).addEventListener("click", async function(){
+    var p1=$("#cp1",s).value, p2=$("#cp2",s).value, err=$("#cpErr",s);
+    if([...p1].length<4){ err.textContent="口令至少 4 位，建议 6 位以上"; return; }
+    if(p1!==p2){ err.textContent="两次输入不一致，再确认一下"; return; }
+    this.disabled=true; this.textContent="正在修改…";
+    vaultSalt=crypto.getRandomValues(new Uint8Array(16));
+    vaultIter=ITERATIONS;
+    aesKey=await deriveKey(p1, vaultSalt, vaultIter);
+    passMem=p1;
+    await persist(); closeSheet();
+    toast("口令已修改，记得重新导出一份备份");
+  });
+  setTimeout(function(){ $("#cp1",s).focus(); }, 60);
+}
+
+/* ---------- 备份：导出 / 导入 ---------- */
+async function exportBackup(){
+  var vault=await persist();
+  var payload={app:"记录", type:"encrypted-backup", version:1, exportedAt:new Date().toISOString(), vault:vault};
+  var blob=new Blob([JSON.stringify(payload,null,2)], {type:"application/json"});
+  var name="记录备份-"+todayStr()+".json";
+  suppressLock=true; setTimeout(function(){ suppressLock=false; }, 4000);
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement("a");
+  a.href=url; a.download=name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+  toast("备份已导出（"+records.length+" 条）。文件是加密的，恢复时需要当前口令");
+}
+
+function startImport(ctx){
+  importCtx=ctx;
+  suppressLock=true;
+  var picker=$("#filePick");
+  picker.value="";
+  picker.click();
+  // 用户取消选择时 focus 会回来，稍后恢复自动锁定
+  var onFocus=function(){
+    setTimeout(function(){ suppressLock=false; }, 900);
+    window.removeEventListener("focus", onFocus);
+  };
+  window.addEventListener("focus", onFocus);
+  setTimeout(function(){ suppressLock=false; }, 120000);
+}
+
+$("#filePick").addEventListener("change", async function(){
+  suppressLock=false;
+  var file=this.files && this.files[0];
+  if(!file) return;
+  var text;
+  try{ text=await file.text(); }catch(e){ toast("没能读取这个文件"); return; }
+  var obj;
+  try{ obj=JSON.parse(text); }catch(e){ toast("这个文件不是有效的备份（JSON）"); return; }
+
+  var vault = (obj && obj.vault && obj.vault.data) ? obj.vault
+            : (obj && obj.salt && obj.iv && obj.data) ? obj : null;
+
+  if(vault){
+    if(importCtx==="setup" || importCtx==="forgot"){
+      confirmSheet({
+        title:"导入这份加密备份？",
+        body: importCtx==="forgot" ? "它会覆盖这台手机上现在的记录。导入后，用备份原来的口令解锁。" : "导入后，用备份原来的口令解锁。",
+        okText:"导入",
+        onOk:function(){
+          storeSet(VAULT_KEY, JSON.stringify(vault));
+          writeLock({fails:0, until:0});
+          pendingRecords=null;
+          renderUnlock();
+          toast("备份已导入，请输入它原来的口令");
+        }});
+      return;
+    }
+    // 已解锁：先试当前口令，不行再问备份的口令
+    try{
+      var r=await decryptVault(passMem, vault);
+      askReplace(cleanRecords(r.obj.records));
+    }catch(e){
+      askBackupPass(vault);
+    }
+    return;
+  }
+
+  var list = Array.isArray(obj) ? obj : (obj && Array.isArray(obj.records) ? obj.records : null);
+  if(!list){ toast("没在文件里找到记录，确认一下是不是备份文件"); return; }
+  var cleaned=cleanRecords(list);
+  if(!cleaned.length){ toast("文件里没有能识别的记录（需要开始日期）"); return; }
+  if(importCtx==="app"){ askReplace(cleaned); }
+  else { pendingRecords=cleaned; renderSetup(); }
+});
+
+function askBackupPass(vault){
+  var s=openSheet(
+    "<h3>这份备份需要它的口令</h3>"+
+    '<p class="s-sub">备份不是用当前口令加密的。输入导出这份备份时用的口令，记录会换成当前口令保存。</p>'+
+    pwRow("bp","备份的口令")+
+    '<p class="s-error" id="bpErr" role="alert"></p>'+
+    '<div class="s-actions"><button type="button" class="btn-ghost" id="bpCancel">取消</button>'+
+    '<button type="button" class="btn-primary" id="bpOk">解开备份</button></div>');
+  wireToggles(s);
+  $("#bpCancel",s).addEventListener("click", closeSheet);
+  $("#bpOk",s).addEventListener("click", async function(){
+    var pass=$("#bp",s).value;
+    if(!pass){ $("#bpErr",s).textContent="请先输入口令"; return; }
+    this.disabled=true; this.textContent="正在解开…";
+    try{
+      var r=await decryptVault(pass, vault);
+      closeSheet();
+      askReplace(cleanRecords(r.obj.records));
+    }catch(e){
+      this.disabled=false; this.textContent="解开备份";
+      $("#bpErr",s).textContent="这个口令解不开这份备份";
+    }
+  });
+  setTimeout(function(){ $("#bp",s).focus(); }, 60);
+}
+
+function askReplace(incoming){
+  confirmSheet({
+    title:"用备份替换当前记录？",
+    body:"备份里有 "+incoming.length+" 条，手机上现在有 "+records.length+" 条。导入会替换全部当前记录，替换前建议先导出一份现在的。",
+    okText:"替换并导入", danger: records.length>0,
+    onOk: async function(){
+      records=incoming;
+      await persist(); renderApp();
+      toast("已导入 "+incoming.length+" 条记录");
+    }});
+}
+
+/* ---------- 自动锁定 & 启动 ---------- */
+document.addEventListener("visibilitychange", function(){
+  if(document.visibilityState==="hidden" && aesKey && !suppressLock) lock();
+});
+window.addEventListener("pagehide", function(){
+  if(aesKey && !suppressLock) lock();
+});
+
+if(!cryptoOK()) renderUnsupported();
+else if(readVault()) renderUnlock();
+else renderSetup();
+</script>
+</body>
+</html>
