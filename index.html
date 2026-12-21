@@ -206,6 +206,19 @@
   .bar i{display:block; width:100%; max-width:30px; border-radius:6px 6px 3px 3px; background:var(--accent); opacity:.75}
   .bar.late i{background:var(--danger); opacity:1}
   .bar span{font-size:11px; color:var(--sub); font-variant-numeric:tabular-nums}
+  .trend-concl{font-size:15px;line-height:1.65;color:var(--ink);margin:2px 0 4px}
+  .trend-concl b{color:var(--accent)}
+  .chart{position:relative;height:132px;margin-top:14px;border-bottom:1px solid var(--line)}
+  .chart .band{position:absolute;left:0;right:0;background:var(--ok-soft);opacity:.65;border-top:1px dashed var(--ok);border-bottom:1px dashed var(--ok)}
+  .chart .band span{position:absolute;right:2px;top:2px;font-size:10px;color:var(--ok)}
+  .chart .bars{position:absolute;inset:0;display:flex;align-items:flex-end;gap:8px;height:auto;margin:0}
+  .bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:3px;z-index:1}
+  .bar i{display:block;width:100%;max-width:30px;border-radius:6px 6px 0 0;background:#e58cae;opacity:.9}
+  .bar.late i{background:#d61f36;opacity:1}
+  .bar b{font-size:12px;font-variant-numeric:tabular-nums}
+  .bar.late b{color:#d61f36}
+  .bar span{font-size:11px;color:var(--sub)}
+  .trend-note{font-size:11.5px;color:var(--faint);margin:8px 0 2px;line-height:1.5}
   .year-bar{display:flex; align-items:center; gap:10px; margin:0 4px 10px}
   .year-bar select{flex:1; height:44px; border-radius:12px; border:1px solid var(--line); background:var(--card); color:var(--ink); padding:0 12px; font:inherit; font-size:15px}
   details.year{margin-bottom:12px}
@@ -437,6 +450,8 @@ function cycleMap(asc){
   asc.forEach(function(r,i){ m[r.id] = i===0 ? null : diffDays(asc[i-1].start, r.start); });
   return m;
 }
+function origCycle(r){var m=(r.note||"").match(/原记周期\s*(\d+)\s*天/);return m?parseInt(m[1],10):null;}
+function displayCycle(asc,i,cycles){var o=origCycle(asc[i]);return o!=null?o:cycles[asc[i].id];}
 /* 状态：手填优先；自动时与此前各次周期的平均值比，差 0 天=正常，多=推迟，少=提前 */
 function statusOf(asc, idx, cycles){
   var r=asc[idx], c=cycles[r.id];
@@ -704,7 +719,7 @@ function renderApp(keepScroll){
     else if(nextIn>0){ heroMain="距下次预计还有 "+nextIn+" 天"; ringNum=nextIn; ringLabel="天后预计来"; }
     else if(nextIn===0){ heroMain="预计就是今天"; ringNum=0; ringLabel="预计今天来"; }
     else { heroMain="已比预计推迟 "+(-nextIn)+" 天"; ringNum=-nextIn; ringLabel="天推迟"; }
-    heroSub=(phase?phase.name+" · ":"")+"上次 "+fmtMain(last.start)+" 来"+(last.end?"、"+fmtMain(last.end)+" 走":"")+" · 下次预计 "+fmtMain(nextDate)+"（按"+(settings.predictMode==="manual"?"手填基准":settings.predictMode==="recent"?"最近一次周期":"最近平均周期")+" "+avg+" 天估算）";
+    heroSub=(phase?phase.name+" · ":"")+"上次 "+fmtMain(last.start)+" 来"+(last.end?"、"+fmtMain(last.end)+" 走":"")+" · 下次预计 "+fmtMain(nextDate)+"（按"+(settings.predictMode==="manual"?"手填基准":settings.predictMode==="recent"?"最近一次开始间隔":"最近开始间隔平均")+" "+avg+" 天估算）";
   }
   var C=2*Math.PI*44;
   var hero='<section class="hero"><div class="hero-top">'+
@@ -716,22 +731,38 @@ function renderApp(keepScroll){
       '<button type="button" id="btnGone" class="'+(open?"on":"off")+'">走了<span class="q-sub">'+(open?"记为今天结束":"没有进行中的记录")+'</span></button>'+
     '</div></section>';
 
+  var origList=asc.map(origCycle).filter(function(x){return x!=null;});
+  var useOrig=origList.length>=2;
+  var dispAvg=useOrig?Math.round(origList.reduce(function(a,b){return a+b;},0)/origList.length):stats.avg;
+  var dispMin=useOrig?Math.min.apply(null,origList):stats.min, dispMax=useOrig?Math.max.apply(null,origList):stats.max;
   var statsHtml = asc.length ? '<section class="stats">'+
-    '<div class="stat"><b>'+(stats.avg?stats.avg+" 天":"—")+'</b><span>平均周期</span></div>'+
+    '<div class="stat"><b>'+(dispAvg?dispAvg+" 天":"—")+'</b><span>平均周期'+(useOrig?"（原记口径）":"")+'</span></div>'+
     '<div class="stat"><b>'+(stats.avgDur?stats.avgDur+" 天":"—")+'</b><span>平均经期</span></div>'+
-    '<div class="stat"><b>'+(stats.min?stats.min+"–"+stats.max+" 天":"—")+'</b><span>周期范围</span></div></section>' : "";
+    '<div class="stat"><b>'+(dispMin?dispMin+"–"+dispMax+" 天":"—")+'</b><span>周期范围'+(useOrig?"（原记）":"")+'</span></div></section>' : "";
 
-  /* 趋势：最近 8 次周期 */
+  /* 趋势：最近 8 次周期（原记口径优先） */
   var trendHtml="";
   if(stats.intervals.length>=2){
-    var recentIdx=[]; for(var i=Math.max(1,asc.length-8);i<asc.length;i++) recentIdx.push(i);
-    var maxV=Math.max.apply(null,recentIdx.map(function(i){return cycles[asc[i].id];}));
-    trendHtml='<section class="trend"><h3>最近周期趋势（天）</h3><div class="bars">'+
+    var allIdx=[]; for(var i2=0;i2<asc.length;i2++) if(displayCycle(asc,i2,cycles)!=null) allIdx.push(i2);
+    var recentIdx=allIdx.slice(-8), prevIdx=allIdx.slice(-16,-8);
+    var vals=recentIdx.map(function(i){return displayCycle(asc,i,cycles);});
+    var avgR=Math.round(vals.reduce(function(a,b){return a+b;},0)/vals.length*10)/10;
+    var lateN=recentIdx.filter(function(i){var st=statusOf(asc,i,cycles);return st&&st.kind==="late";}).length;
+    var cmp="";
+    if(prevIdx.length>=3){var pv=prevIdx.map(function(i){return displayCycle(asc,i,cycles);});var avgP=pv.reduce(function(a,b){return a+b;},0)/pv.length;var dd=Math.round((avgR-avgP)*10)/10;
+      cmp=dd>1?"，比之前 "+prevIdx.length+" 次平均变长了约 "+dd+" 天":dd<-1?"，比之前 "+prevIdx.length+" 次平均变短了约 "+(-dd)+" 天":"，和之前差不多";}
+    var concl="最近 "+recentIdx.length+" 次平均 <b>"+avgR+" 天</b>，其中 <b>"+lateN+" 次推迟</b>"+cmp+"。";
+    var scaleMax=Math.max(50,Math.max.apply(null,vals)+5);
+    var bandBottom=Math.round(21/scaleMax*100), bandH=Math.round((35-21)/scaleMax*100);
+    trendHtml='<section class="trend"><h3>最近周期趋势</h3><p class="trend-concl">'+concl+'</p>'+
+      '<div class="chart"><div class="band" style="bottom:'+bandBottom+'%;height:'+bandH+'%"><span>正常范围 21–35 天</span></div><div class="bars">'+
       recentIdx.map(function(i){
-        var c=cycles[asc[i].id], stt=statusOf(asc,i,cycles);
+        var c=displayCycle(asc,i,cycles), stt=statusOf(asc,i,cycles);
         var late=stt&&stt.kind==="late";
-        return '<div class="bar'+(late?" late":"")+'"><span>'+c+'</span><i style="height:'+Math.max(14,Math.round(c/maxV*52))+'px"></i><span>'+fmtMain(asc[i].start)+'</span></div>';
-      }).join("")+'</div></section>';
+        var mon=parseInt(asc[i].start.slice(5,7),10)+"月";
+        return '<div class="bar'+(late?" late":"")+'"><b>'+c+'</b><i style="height:'+Math.max(8,Math.round(c/scaleMax*104))+'px"></i><span>'+mon+'</span></div>';
+      }).join("")+'</div></div>'+
+      '<p class="trend-note">柱子越高周期越长，红色是推迟。'+(useOrig?"天数按你原记的周期口径（细节里记的数），和备忘录对得上；下次预计仍按两次开始日期间隔估算。":"天数是两次开始日期的间隔。")+'</p></section>';
   }
 
   var phaseHtml = phase ? '<div class="phase-note"><b>'+esc(phase.name)+'</b>　'+esc(phase.note)+'</div>' : "";
@@ -748,7 +779,7 @@ function renderApp(keepScroll){
       (r.flow?'<span class="tag ok">量·'+esc(r.flow)+'</span>':"")+(r.mood?'<span class="tag early">'+esc(r.mood)+'</span>':"")+
       (r.pain?'<span class="tag late">痛感 '+r.pain+'/10</span>':"");
     var dur=r.end?(diffDays(r.start,r.end)+1):null;
-    var metrics='<span class="metric'+(late?" late-m":"")+'">周期 <b>'+(c==null?"—":c)+'</b>天'+(orig&&String(c)!==orig?'<small>原记 '+orig+' 天</small>':"")+'</span>'+
+    var metrics='<span class="metric'+(late?" late-m":"")+'">周期 <b>'+(orig?orig:(c==null?"—":c))+'</b>天'+(orig&&c!=null&&String(c)!==orig?'<small>间隔 '+c+' 天</small>':"")+'</span>'+
       '<span class="metric">经期 <b>'+(dur==null?"进行中":dur)+'</b>'+(dur==null?"":"天")+'</span>';
     var detail=((r.symptoms&&r.symptoms.length)?esc(r.symptoms.join("、"))+(note?" · ":""):"")+esc(note);
     return '<button type="button" class="rec rec-card'+(late?" late-row":"")+'" data-id="'+esc(r.id)+'" aria-label="编辑 '+esc(fmtFull(r.start))+' 开始的记录">'+
